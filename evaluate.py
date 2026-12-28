@@ -21,6 +21,7 @@ from chhoo.ocr import ReadText, load_ocr
 from chhoo.pipeline import check_rows, load_readings, render_pages
 from chhoo.results import (MISSING, Tally, benchmark_lines, compare_lines, damage_lines, find_box, precision_lines, score_label, speed_lines,
                            synthetic_number, tally, truth_for, try_parse)
+from chhoo.readers import GRAPH_KINDS
 from chhoo.schema import Value
 from chhoo.summary import TOLERANCE_FRACTION
 from chhoo.synthetic import SPECS, draw_graph
@@ -150,8 +151,30 @@ def finding_lines(folder: Path) -> list[str]:
     if labels is None:
         return ["Finding graphs on the 30 test pages", f"  {MISSING}"]
     if not labels["finished"]:
-        return ["Finding graphs on the 30 test pages", f"  {MISSING}: the labels are not finished"]
+        return count_lines(labels["pages"], load_readings(folder / "readings.areas.jsonl"))
     return ["Finding graphs on the test pages", *(f"  {line}" for line in report(labels["pages"]).splitlines() if line)]
+
+
+def count_lines(pages: list[dict], areas: list[dict]) -> list[str]:
+    """If the boxes were not judged by a person, only the counts can be compared."""
+    found = {row["page"]: sum(area["kind"] in GRAPH_KINDS for area in row["areas"]) for row in areas}
+    pages = [page for page in pages if page["page"] in found]
+    if not pages:
+        return ["Finding graphs on the 30 test pages", f"  {MISSING}: no page is labelled"]
+    with_graphs, without = [p for p in pages if p["count"]], [p for p in pages if not p["count"]]
+    return [f"Finding graphs on {len(pages)} of the 30 test pages. One person counted, nobody judged the boxes, so only counts are compared",
+            f"  Graphs counted by the person: {sum(p['count'] for p in pages)}. Graphs found by the computer: {sum(found[p['page']] for p in pages)}",
+            f"  Pages with graphs where the computer found at least one: {sum(found[p['page']] > 0 for p in with_graphs)} of {len(with_graphs)}",
+            f"  Pages without graphs where the computer found none: {sum(found[p['page']] == 0 for p in without)} of {len(without)}",
+            f"  Pages with exactly the same count: {sum(found[p['page']] == p['count'] for p in pages)} of {len(pages)}"]
+
+
+def _typed_box(page: dict, rows: list[dict]) -> list[int] | None:
+    """The box of the typed graph. Without a judged box: use its place on the page, only if the counts are the same."""
+    if page["graph"]["box"]:
+        return page["graph"]["box"]
+    own = sorted(_rows_of_page(rows, page["page"]), key=lambda row: (row["box"][1], row["box"][0]))
+    return own[page["graph"]["which"] - 1]["box"] if len(own) == page["count"] else None
 
 
 def _rows_of_page(rows: list[dict], page_id: str) -> list[dict]:
@@ -165,11 +188,11 @@ def _shown(tallied: Tally) -> str:
 def real_lines(folder: Path, read_text: ReadText) -> list[str]:
     lines = ["Real graphs on the test pages, true values typed by one person before any answer was seen"]
     labels, readings = _labels(folder), load_readings(folder / "readings.jsonl")
-    pages = [page for page in labels["pages"] if page["graph"]] if labels and labels["finished"] else []
+    pages = [page for page in labels["pages"] if page["graph"]] if labels else []
     if not pages or not readings:
         return [*lines, f"  {MISSING}"]
-    matched = {page["page"]: find_box(_rows_of_page(readings, page["page"]), page["graph"]["box"]) if page["graph"]["box"] else None
-               for page in pages}
+    boxes = {page["page"]: _typed_box(page, readings) for page in pages}
+    matched = {name: find_box(_rows_of_page(readings, name), box) if box else None for name, box in boxes.items()}
     checks = checks_of([row for row in matched.values() if row], read_text)
     alone, with_checks, details = Tally(), Tally(), []
     for page in pages:
@@ -179,7 +202,8 @@ def real_lines(folder: Path, read_text: ReadText) -> list[str]:
         details += [f"  {page['page']}: " + (f"of {one[0].values} values, with our checks {_shown(one[1])}" if row
                                              else "the graph was not found or not read")]
     return [*lines, f"  One graph on each page, {len(pages)} graphs, up to 4 values each. Correct: within 2% of the axis range, "
-                    "or exactly the printed number if there is no axis.",
+                    "or exactly the printed number if there is no axis."
+            + ("" if labels["finished"] else f" The labels are not finished: {len(labels['pages'])} of 30 pages are typed."),
             *compare_lines(alone, with_checks), "  Every graph:", *(f"  {line}" for line in details)]
 
 

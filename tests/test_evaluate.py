@@ -40,11 +40,28 @@ def test_real_answers_on_synthetic_graphs_are_compared_with_and_without_checks(t
     assert f"{bad} of {total}" in wrong and f"0 of {total}" in wrong
 
 
-def test_unfinished_labels_are_said_and_not_counted_as_finding(tmp_path):
-    page = {"page": "d-p001", "group": "test", "count": 1, "count_changed": False, "judged": False, "areas": [], "graph": None}
-    (tmp_path / "graph_labels.json").write_text(json.dumps({"finished": False, "pages": [page]}))
+def _page(name, count, graph=None):
+    return {"page": name, "group": "test", "count": count, "count_changed": False, "judged": False, "areas": [], "graph": graph}
+
+
+def test_with_unjudged_boxes_only_the_counts_are_compared(tmp_path):
+    pages = [_page("d-p001", 1), _page("d-p002", 0), _page("d-p003", 2)]
+    (tmp_path / "graph_labels.json").write_text(json.dumps({"finished": False, "pages": pages}))
+    assert MISSING in "\n".join(evaluate.finding_lines(tmp_path))
+    kinds = {"d-p001": ["bar", "other"], "d-p002": [], "d-p003": ["line"]}
+    (tmp_path / "readings.areas.jsonl").write_text("".join(
+        json.dumps({"page": name, "areas": [{"kind": kind} for kind in found]}) + "\n" for name, found in kinds.items()))
     text = "\n".join(evaluate.finding_lines(tmp_path))
-    assert MISSING in text and "not finished" in text
+    assert "nobody judged the boxes" in text and "counted by the person: 3. Graphs found by the computer: 2" in text
+    assert "at least one: 2 of 2" in text and "found none: 1 of 1" in text and "same count: 2 of 3" in text
+
+
+def test_without_a_judged_box_the_place_on_the_page_is_used_only_if_the_counts_agree():
+    rows = [{"graph_id": "d-p001-g1", "box": [0, 500, 9, 600]}, {"graph_id": "d-p001-g2", "box": [0, 0, 9, 90]}]
+    graph = {"which": 1, "box": None}
+    assert evaluate._typed_box(_page("d-p001", 2, graph), rows) == [0, 0, 9, 90]
+    assert evaluate._typed_box(_page("d-p001", 3, graph), rows) is None
+    assert evaluate._typed_box(_page("d-p001", 3, {"which": 1, "box": [1, 2, 3, 4]}), rows) == [1, 2, 3, 4]
 
 
 def test_real_graphs_use_the_typed_values_and_name_every_graph(tmp_path, monkeypatch):
