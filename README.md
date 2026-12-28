@@ -12,8 +12,29 @@ All 6 stages are written. What needs the GPU or a person is **not measured yet**
 the public benchmark, 4-bit against full weights, speed, cost, and TalkBack on a real phone. `python evaluate.py` prints every result and
 says NOT MEASURED YET where one is missing.
 
-One small hand-run Patram test on Kaggle (26 Dec 2026) is in `data/observed/`. It is far too
-small to be an accuracy result, but it shaped the checking rules below.
+Small Patram tests on Kaggle (26 and 27 Dec 2026) are in `data/observed/`. They use **one graph we drew, with 8 values**, so they are not an
+accuracy result, but they shaped the rules below:
+
+| The same graph | Patram's errors | What we do now |
+| --- | --- | --- |
+| Clean | 0 | |
+| Blurred | 0 | |
+| Tilted by 2 degrees | 1 to 5 | |
+| Tilted, then straightened by our code | 0.5 | We always straighten first |
+
+One bar was then covered with ink (true value 46). Asked plainly, Patram answered 60 and 35. Asked with the ending *If this cannot be read
+from the page as asked, say "I don't know"*, it called the bar illegible both times, and it still gave 46 on the clean graph. So every direct
+question now has this ending. In the whole-graph answer it still invented 33 after straightening, so the pixel measurement stays the main check.
+
+## Try your own PDF
+
+`kaggle/try_your_pdf.ipynb` reads your PDF with Patram on a free Kaggle GPU and gives one accessible page for each PDF.
+
+1. In Kaggle choose Create > New Notebook, then File > Import Notebook, and give it `kaggle/try_your_pdf.ipynb`.
+2. Turn on GPU T4 x2 and Internet. Add your own Hugging Face token as the secret `HF_TOKEN` (it needs access to `bharatgenai/Patram1.5-7B`).
+3. Add your PDF with Add Input > Upload, run the cell, and download `accessible_pages.zip`. Each graph takes about one minute.
+
+This notebook is tested with a fake model only. **Not run with the real model yet.**
 
 ## Run it (Windows PowerShell, Python 3.11 or newer)
 
@@ -64,10 +85,10 @@ TalkBack, save it in the browser and send the file to the phone.
 5. `chhoo/schema.py` is the JSON format for one graph.
 6. `chhoo/summary.py` writes the summary and key facts with plain code, not an AI model.
 7. `chhoo/site.py` writes the accessible page and `website.py` serves it.
-8. `chhoo/gpu_run.py` is the Kaggle run, `chhoo/benchmark.py` picks the public questions, and `chhoo/results.py` counts.
+8. `build_site.py` makes the public website from saved readings. It refuses MOCK answers.
+9. `chhoo/gpu_run.py` is the Kaggle run, `chhoo/benchmark.py` picks the public questions, and `chhoo/results.py` counts.
 
-`chhoo/straighten.py` measures the tilt of a graph and removes it. The checks always use it. Patram gets the
-original picture unless `read_pdf(..., straighten_first=True)` is set. A Kaggle test will decide that switch.
+`chhoo/straighten.py` measures the tilt of a graph and removes it, for Patram and for the checks.
 Every area found on a page, also the ones Patram rejects, is saved in `readings.areas.jsonl`.
 `chhoo/synthetic.py` draws 19 test graphs with invented values.
 `data/mock/answers.json` holds the MOCK answers, with deliberate mistakes listed at the top.
