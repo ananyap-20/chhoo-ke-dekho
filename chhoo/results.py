@@ -39,7 +39,7 @@ def right_answer(answer: float, true: float, allowed: float) -> bool:
 
 def tally(truth: dict[Key, float], patram: dict[Key, float | None], checked: tuple[Value, ...], allowed: float) -> tuple[Tally, Tally]:
     """(Patram alone, Patram with our checks). Alone: every number it gives is shown."""
-    shown = {(v.series, v.category): v.value for v in checked if v.is_shown}
+    shown = {(v.series, v.category): v.value for v in checked if v.is_confirmed}
     good = {key for key, true in truth.items() if patram.get(key) is not None and right_answer(patram[key], true, allowed)}
     answered = sum(patram.get(key) is not None for key in truth)
     kept = sum(key in shown for key in truth)

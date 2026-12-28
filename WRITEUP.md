@@ -1,67 +1,59 @@
-# Chhoo Ke Dekho: graphs a blind student can read, with numbers we checked
+# Chhoo Ke Dekho: graphs a blind student can read
 
-Patram Innovision, Track 4 (Built for Bharat)
+Ananya Pandey (solo). Patram Innovision, Track 4: Built for Bharat.
+Website: https://ananyap-20.github.io/chhoo-ke-dekho/ | Code: https://github.com/ananyap-20/chhoo-ke-dekho
 
 ## The problem
 
-Textbooks and government reports are full of bar and line graphs. A screen reader such as TalkBack skips them. An AI model can
-describe a graph, but it can also say a wrong number with full confidence, and a blind student cannot look and notice it.
-
-In our first hand-run test (26 Dec 2026, one damaged graph, far too small to be an accuracy result), Patram read 0 of 8 values
-exactly on a tilted, blurred graph. It also gave a number for a bar whose top was covered with ink.
+Reports and textbooks are full of bar and line graphs. A screen reader such as TalkBack skips them. An AI model can describe a graph, but it
+can also say a wrong number and sound sure, and a blind student cannot look and notice it. So the student needs the numbers, and needs to know how far to trust each one.
 
 ## What we built
 
-A website. A PDF goes in, one accessible page comes out. Nobody marks the graphs by hand. Every graph gets a one-sentence summary,
-key facts and a data table. The page is plain HTML with headings, table headers and no script, so it works with a keyboard and a
-screen reader. We checked it by keyboard in a browser. A test with TalkBack on a phone: NOT MEASURED YET.
+A PDF goes in, one accessible web page comes out. Nobody marks the graphs by hand. Every graph gets one sentence, key facts and a data table.
+The page is plain HTML with headings and table headers and no script. It never hides a number silently.
 
-## How it works
+1. Docling Heron, an open layout model, marks the pictures on a page. Our code straightens each one.
+2. **Patram 1.5 says bar, line or other, then reads the whole graph with one JSON question.** Patram does all the reading, on our own GPU.
+3. Plain code measures bars and points in the pixels. A second open tool (RapidOCR) looks for the printed numbers.
+4. Every number gets one of four levels:
 
-1. Docling Heron, an open layout model, marks the pictures on a page.
-2. **Patram 1.5 says bar, line or other, and reads the whole graph with one JSON question.** Patram does all the reading.
-3. Plain code measures the bars and points in the pixels and turns them into values with the printed axis.
-4. A number is shown only if Patram and the measurement agree within 2% of the axis range, after adding the possible measuring error.
-5. If a graph has no axis, but prints its numbers at the bars, a second open tool (RapidOCR) must read the same number at the same bar, and
-   the numbers must fit the heights of the bars. The page then says "printed on the graph, not measured", never "checked".
-6. Everything else is hidden. The page says "Could not be checked. Ask a teacher." and gives the reason.
+| The page says | It means |
+| --- | --- |
+| about 47 | The pixel measurement agrees within 2% of the axis range |
+| printed on the graph, not measured | The second tool read the same number at the same place |
+| place not checked | The second tool read the same number, but its place could not be proved |
+| Could not be checked. Ask a teacher. | Nothing supports the number, so it is hidden |
 
 Patram agreeing with itself is never used as proof.
 
 ## Results
 
-Without Patram, on graphs we drew, with wrong answers made on purpose (not used while building the checks):
+Target documents: 30 test pages from two MoSPI reports ("Women and Men in India 2023", "Youth in India 2022"), chosen before any model saw them: 20 with graphs, 10 without.
 
-| Check | Wrong numbers shown | Correct numbers shown |
+| Test | Patram alone | Our page |
 | --- | --- | --- |
-| Pixel measurement, bars | 0 of 4050 | 567 of 675 |
-| Pixel measurement, line points | 0 of 1926 | 274 of 321 |
-| Values covered by ink | 0 of 640 | 0, as planned |
-| Numbers printed at the bars | 0 of 5976 | 199 of 758 |
+| Real graphs that print their numbers (15 graphs, 205 numbers): wrong numbers shown | 1 | **0** |
+| The same: correct numbers shown | 204 | 162 (146 of them with "place not checked") |
+| Graphs we drew, some damaged (19 graphs, 115 numbers): wrong numbers shown | 18 | **0** |
+| The same: correct numbers shown | 90 | 86 |
+| ChartQA, 50 bar and line questions (public benchmark) | 42 right (84%) | - |
 
-With Patram's real answers:
+- **Tilt is what breaks the reading.** On one graph, 2 degrees of tilt took Patram from 8 of 8 correct to 1 of 8. Straightened by our code: 8 of 8.
+- **Let the model say "I don't know".** For a bar covered with ink (true value 46), a plain question gave 60 and 35. With an ending that allows "I don't know", Patram called it illegible both times.
+- **4-bit works.** On 10 drawn graphs it had the same accuracy as full weights (50 of 56 correct, 0 wrong) with 7.7 GiB of GPU memory instead of 19.9 GiB.
+- **Speed and cost** on two T4 cards: 1.19 pages a minute, about $9.82 for 1,000 pages at list price. One reading serves every student.
 
-| Question | Patram alone | Patram + our checks |
-| --- | --- | --- |
-| Wrong numbers shown, real graphs | NOT MEASURED YET | NOT MEASURED YET |
-| Correct numbers shown, real graphs | NOT MEASURED YET | NOT MEASURED YET |
-| Correct numbers hidden by mistake, real graphs | does not apply | NOT MEASURED YET |
-| Graphs found on 30 test pages | NOT MEASURED YET | - |
-| ChartQA, 50 bar and line questions | NOT MEASURED YET | - |
-| 4-bit or full weights: accuracy, speed, memory | NOT MEASURED YET | - |
-| Pages per minute, cost for 1,000 pages | NOT MEASURED YET | - |
+## What does not work, and what we do not know
 
-## What does not work
-
-- **Safe is not the same as useful.** On our 8 tuning graphs from two government reports, with correct pretend answers, only 3 of the 8 graphs showed any number: Figure 3.9 (up to 15 of 15), Figure 3.1 (up to 4 of 26) and Figure 3.2 (3 of 16).
-- "Women and Men in India 2023", PDF page 40, is drawn about 0.7 lower than the report's own table, and a line crosses the bars. At best
-  4 of 26 correct values were shown there. 3 of 890 answers that are wrong by the table were shown, because they match the drawing.
-  We can only check the drawing.
-- Sideways bars, names in two rows or turned on their side, two axes, and graphs that mix bars and lines are not supported.
-- Titles and names come from Patram and are not checked. The page says so.
-- User feedback: NOT MEASURED YET. No student has tried it.
+- The true values of the real graphs were typed by an AI assistant before it saw Patram's answers for these graphs. No person has checked them yet.
+- The two newest rules were added after we saw that the older rules hid almost every number on real graphs. So the "our page" result on real graphs is not fully blind.
+- We still hide 42 correct numbers of 205. At the level "place not checked", two swapped numbers would not be noticed. That is why the page says it.
+- 7 test graphs print no numbers. All their numbers stay hidden or could not be read, and they are not in the table. Stacked bars, sideways bars without numbers and graphs that mix bars and lines are not supported.
+- 6 of 30 graphs gave no usable answer.
+- **No blind student has used it yet, and we have not tested it with TalkBack on a phone.** That is the first next step. Scanned textbooks are the second.
 
 ## Open and reusable
 
-Patram 1.5 (Apache 2.0) runs on our own GPU. All other parts are open source. The code, the test plan and the command that prints every
-result (`python evaluate.py`) are in the repository. AI coding tools were used to write the code.
+Patram 1.5 (Apache 2.0) with open tools. `kaggle/final_run_cell.py` repeats the whole run on a free Kaggle GPU, `python evaluate.py` prints every result, and
+`kaggle/try_your_pdf.ipynb` reads your own PDF. AI coding tools (Claude) wrote the code and helped with the tests, this text and the video.

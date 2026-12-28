@@ -13,7 +13,8 @@ def _missing(values: tuple[Value, ...]) -> int:
 
 
 def _all_printed(values: tuple[Value, ...]) -> bool:
-    return all(value.status == "printed" for value in values)
+    """Printed numbers are exact, also if their place is not checked."""
+    return all(value.status in ("printed", "found") for value in values)
 
 
 def _and(parts: list[str]) -> str:
@@ -24,17 +25,21 @@ def _checked_part(record: GraphRecord) -> str:
     """How sure the numbers are. A printed number is never called checked."""
     total, missing = len(record.values), _missing(record.values)
     printed = sum(value.status == "printed" for value in record.values)
-    checked = total - missing - printed
+    found = sum(value.status == "found" for value in record.values)
+    checked = total - missing - printed - found
     if missing == total:
         return f"but none of the {total} values could be checked"
     if checked == total:
         return f"and all {total} values were checked"
     if printed == total:
         return f"and all {total} values are printed on the graph, not measured"
-    if not printed:
+    if found == total:
+        return f"and all {total} values were found on the graph, but nobody checked if they are at the right place"
+    if not printed and not found:
         return f"but {missing} of {total} values could not be checked"
     parts = [f"{checked} {'was' if checked == 1 else 'were'} checked"] if checked else []
-    parts += [f"{printed} {'is' if printed == 1 else 'are'} printed on the graph, not measured"]
+    parts += [f"{printed} {'is' if printed == 1 else 'are'} printed on the graph, not measured"] if printed else []
+    parts += [f"{found} {'was' if found == 1 else 'were'} found on the graph, but the place was not checked"] if found else []
     parts += [f"{missing} could not be checked"] if missing else []
     return f"and of its {total} values " + (", ".join(parts[:-1]) + f", and {parts[-1]}" if len(parts) > 1 else parts[0])
 
@@ -94,7 +99,8 @@ def _series_facts(record: GraphRecord, series: str) -> str:
         return "The highest, the lowest and the trend are not given."
     unit = record.y_axis.unit
     facts = [_extreme(values, gap, unit, highest=True), _extreme(values, gap, unit, highest=False)]
-    return " ".join([*facts, _trend(values, gap)] if _is_ordered(record) else facts)
+    warning = ["This is right only if the AI put every number at the right place."] if any(v.status == "found" for v in values) else []
+    return " ".join([*facts, *([_trend(values, gap)] if _is_ordered(record) else []), *warning])
 
 
 def key_facts(record: GraphRecord) -> list[str]:

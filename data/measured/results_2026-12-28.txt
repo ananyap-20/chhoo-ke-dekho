@@ -1,0 +1,84 @@
+Checks on synthetic graphs with pretend answers. This is not Patram's accuracy.
+  Measured on 2026-12-27, on graphs not used to build the checks.
+  The checks changed after this. Run: python evaluate.py --recheck
+  Pixel measurement, 160 graphs:
+    bars: wrong answers shown 0 of 4050, correct answers shown 567 of 675
+    line points: wrong answers shown 0 of 1926, correct answers shown 274 of 321
+    values covered by ink: wrong answers shown 0 of 640, correct answers shown 0 of 80
+  Printed numbers on graphs without an axis, 120 graphs:
+    wrong numbers shown 0 of 5976, correct numbers shown 199 of 758
+
+Checks on the 8 graphs of the tuning pages with pretend answers (used to build the checks, not a test result)
+  The result can change with the crop, so 5 crops of each graph were tried.
+  wm2023-p040, Figure 3.1: Infant Mortality Rate: 0 to 4 of 26 correct values shown, 3 of 890 wrong ones shown. The bars are drawn about 0.7 lower than the numbers in the table, and a line crosses the bars.
+  wm2023-p043, Figure 3.3: Maternal Mortality Ratio: 0 to 0 of 9 correct values shown, 0 of 310 wrong ones shown. No value axis, and the category names are turned on their side.
+  wm2023-p135, Figure 6.1: Women in the Central Council of : 0 to 0 of 17 correct values shown, 0 of 575 wrong ones shown. No value axis, and pictures of heads take the place of points.
+  youth2022-p045, Figure 3.2: Percent Share of Youth & Elderly: 3 to 3 of 16 correct values shown, 0 of 550 wrong ones shown. No value axis. Two years have no point.
+  youth2022-p051, Figure 3.5: Age-Specific Fertility Rates: 0 to 0 of 1 correct values shown, 0 of 30 wrong ones shown. The points of two series have almost the same colour.
+  youth2022-p059, Figure 3.8: Literacy Rate Trends: 0 to 0 of 15 correct values shown, 0 of 525 wrong ones shown. No value axis, and the numbers are printed on top of the points.
+  youth2022-p059, Figure 3.9: Literacy rate in the age group 1: 0 to 15 of 15 correct values shown, 0 of 525 wrong ones shown.
+  youth2022-p080, Figure 3.24: Persons aged 15-29 participatin: 0 to 0 of 18 correct values shown, 0 of 630 wrong ones shown. The category names stand in two rows.
+
+Damage tests: Patram alone on one graph with 8 values, clean and damaged
+  clean: 8 of 8 correct, 0 wrong, 30 s
+  blur: 8 of 8 correct, 0 wrong, 30 s
+  tilt: 1 of 8 correct, 7 wrong, 30 s
+  all damage: 1 of 8 correct, 6 wrong, 30 s
+  tilt, straightened: 8 of 8 correct, 0 wrong, 32 s
+  all damage, straightened: 7 of 8 correct, 1 wrong, 30 s
+  all damage, direct question about the covered bar (Girls, 2001): '60'
+  all damage, straightened, direct question about the covered bar (Girls, 2001): '35'
+  clean, abstain question about the covered bar (Girls, 2001): '46'
+  all damage, abstain question about the covered bar (Girls, 2001): '{"Girls for 2001": "<illegible_complete></illegible_complete>"}'
+  all damage, straightened, abstain question about the covered bar (Girls, 2001): '{"Girls for 2001": "<illegible_complete></illegible_complete>"}'
+
+Finding graphs on the 30 test pages
+  NOT MEASURED YET
+
+Real graphs on the test pages, true values typed by one person before any answer was seen
+  NOT MEASURED YET
+
+Real graphs on the test pages that print their numbers: every number, exact match
+  The true values were typed by an AI assistant (Claude) from the pictures, before it saw these answers. No person has checked them yet.
+  Wrong: wm2023-p030-g1 Total, 2016(P): Patram 951.0, true 944. On our page: hidden.
+  15 graphs, 205 numbers. Not read: 0.
+  Patram alone: 204 correct, 1 wrong
+  On our page, checked (number and place): 16 correct, 0 wrong
+  On our page with the warning 'place not checked': 146 correct, 0 wrong
+  Hidden on our page: 42 correct, 1 wrong
+
+Synthetic graphs, answers from Patram (we know the exact values)
+  19 graphs
+                                    Patram alone   Patram + our checks
+  Wrong numbers shown                  18 of 115       0 of 115
+  Correct numbers shown                90 of 115      86 of 115
+  Correct numbers hidden by mistake     0 of 115       4 of 115
+
+Tuning graphs, answers from Patram (used to build the checks, not a test result)
+  wm2023-p040, Figure 3.1: Infant Mortality Rate: 26 true values. Patram alone: 0 correct, 0 wrong. With our checks: 0 correct and 0 wrong shown, 0 correct hidden. The bars are drawn about 0.7 lower than the numbers in the table, and a line crosses the bars.
+  wm2023-p043, Figure 3.3: Maternal Mortality Ratio: 9 true values. Patram alone: 9 correct, 0 wrong. With our checks: 9 correct and 0 wrong shown, 0 correct hidden. No value axis, and the category names are turned on their side.
+  wm2023-p135, Figure 6.1: Women in the Central Council of : 17 true values. Patram alone: 17 correct, 0 wrong. With our checks: 0 correct and 0 wrong shown, 17 correct hidden. No value axis, and pictures of heads take the place of points.
+  youth2022-p045, Figure 3.2: Percent Share of Youth & Elderly: 16 true values. Patram alone: 0 correct, 0 wrong. With our checks: 0 correct and 0 wrong shown, 0 correct hidden. No value axis. Two years have no point.
+  youth2022-p051, Figure 3.5: Age-Specific Fertility Rates: 1 true values. Patram alone: 1 correct, 0 wrong. With our checks: 0 correct and 0 wrong shown, 1 correct hidden. The points of two series have almost the same colour.
+  youth2022-p059, Figure 3.8: Literacy Rate Trends: 15 true values. Patram alone: 15 correct, 0 wrong. With our checks: 13 correct and 0 wrong shown, 2 correct hidden. No value axis, and the numbers are printed on top of the points.
+  youth2022-p059, Figure 3.9: Literacy rate in the age group 1: 15 true values. Patram alone: 15 correct, 0 wrong. With our checks: 15 correct and 0 wrong shown, 0 correct hidden.
+  youth2022-p080, Figure 3.24: Persons aged 15-29 participatin: 18 true values. Patram alone: 0 correct, 0 wrong. With our checks: 0 correct and 0 wrong shown, 0 correct hidden. The category names stand in two rows.
+
+Public benchmark: ChartQA, bar and line charts only (GPL-3.0, read at run time, not copied)
+  Patram alone: 42 of 50 right (numbers may be 5% off, the usual ChartQA rule)
+  human: 20 of 25, augmented: 22 of 25
+  bar: 32 of 39, line: 10 of 11
+  Middle response time: 8.5 s
+  Patram may have seen ChartQA in training, so this can be too good. Our checks are not part of this test.
+
+4-bit or full weights, Patram alone on the same synthetic graphs
+  10 graphs
+  full: 50 of 56 values correct, 0 wrong, 27.5 s for each graph, highest GPU memory 19.9 GiB
+  4-bit: 50 of 56 values correct, 0 wrong, 30.2 s for each graph, highest GPU memory 7.7 GiB
+
+Speed and cost on the test pages (loading the model is not counted)
+  30 pages in 1515 seconds: 1.19 pages for each minute
+  Middle response time: 31.6 s for a whole graph
+  Cost for 1,000 pages = 1000 / pages per minute / 60 x price of one hour
+    1000 / 1.19 / 60 x $0.70 = $9.82
+  Price: two NVIDIA T4 at $0.35 each for one hour, Google Cloud list price on 27 Dec 2026, computer not included. Kaggle itself was free.

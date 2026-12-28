@@ -8,7 +8,8 @@ GRAPH_TYPES = ("bar", "line")
 # not_checked: read, but Stage 3 checks have not run.  accepted: passed the checks.
 # not_reliable: doubtful, so the number is removed.
 # printed: not measured, but the OCR tool and Patram read the same number printed at the same bar or point.
-VALUE_STATUSES = ("not_checked", "accepted", "printed", "not_reliable")
+# found: the OCR tool also read this number on the graph, but nothing could check that it belongs to this bar or point.
+VALUE_STATUSES = ("not_checked", "accepted", "printed", "found", "not_reliable")
 # failed: the whole graph could not be read.
 GRAPH_STATUSES = ("not_checked", "checked", "failed")
 
@@ -38,12 +39,18 @@ class Value:
                 raise ValueError("A not_reliable value needs a reason")
         elif isinstance(self.value, bool) or not isinstance(self.value, (int, float)) or not math.isfinite(self.value):
             raise ValueError(f"A value with status {self.status} needs a number")
-        elif self.status == "printed" and not self.reason:
-            raise ValueError("A printed value needs a reason")
+        elif self.status in ("printed", "found") and not self.reason:
+            raise ValueError(f"A {self.status} value needs a reason")
+
+    @property
+    def is_confirmed(self) -> bool:
+        """The number and its place passed a check."""
+        return self.status in ("accepted", "printed")
 
     @property
     def is_shown(self) -> bool:
-        return self.status in ("accepted", "printed")
+        """The page gives this number, with a warning if its place is not checked."""
+        return self.is_confirmed or self.status == "found"
 
 
 @dataclass(frozen=True)

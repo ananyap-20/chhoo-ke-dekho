@@ -36,7 +36,7 @@ def _shown(graph: dict, image: Image.Image, answers: dict[Key, float], read_text
     keys = {(s, c): answers.get((s, c)) for s in graph["values"] for c in graph["categories"]}
     whole = WholeReading(graph["graph_type"], graph["figure"], Axis(), Axis("", "", tuple(graph["ticks"])),
                          tuple(graph["values"]), tuple(graph["categories"]), keys)
-    return {(v.series, v.category): (v.status, v.value) for v in check_graph(image, whole, read_text) if v.is_shown}
+    return {(v.series, v.category): (v.status, v.value) for v in check_graph(image, whole, read_text) if v.is_confirmed}
 
 
 def _try_crop(graph: dict, image: Image.Image, read_text: ReadText) -> dict[str, int]:

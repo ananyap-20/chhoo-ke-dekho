@@ -145,12 +145,16 @@ def test_patram_must_read_exactly_the_printed_number(answer, read_text):
     assert ("Boys", "Mon") not in printed(graph(ROWS), answers, read_text)
 
 
-def test_an_unseen_point_with_a_printed_number_stops_the_matching(read_text):
+def test_an_unseen_point_with_a_printed_number_never_gives_a_wrong_number(read_text):
+    """The heights cannot be used here. The place-and-colour rule may still show a number, but only a right one."""
     rows = {"Boys": (47, 58, 71, 77, 64), "Girls": (20, 30, 40, 50, 35)}
 
     def cover(ax):
         ax.plot([2], [71], "s", ms=26, color="black", zorder=9)
-    assert printed(graph(rows, "line", extra=cover), rows, read_text, kind="line") == {}
+    picture = graph(rows, "line", extra=cover)
+    assert all(rows[series][DAYS.index(day)] == value for (series, day), value in printed(picture, rows, read_text, kind="line").items())
+    moved = {name: (*values[1:], values[0]) for name, values in rows.items()}
+    assert printed(picture, moved, read_text, kind="line") == {}
 
 
 def test_two_almost_equal_numbers_swapped_on_the_paper_are_never_shown(read_text):

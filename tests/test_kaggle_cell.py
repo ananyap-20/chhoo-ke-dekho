@@ -115,7 +115,8 @@ def test_cell_asks_nine_questions_and_never_repeats_them(run):
     assert [r["question"] for r in rows].count("json") == 6
     direct = [r for r in rows if r["question"] == "direct"]
     assert [r["image"] for r in direct] == ["all damage", "all damage, straightened"]
-    assert all(r["prompt"] == direct_prompt("Girls", "2001") for r in direct)
+    plain = direct_prompt("Girls", "2001").removesuffix(ABSTAIN_ENDING)  # this first cell still asked without the don't-know ending
+    assert all(r["prompt"] == plain + "Answer with the number only." for r in direct)
     assert [r["image"] for r in rows if r["question"] == "abstain"] == ["all damage"]
 
 

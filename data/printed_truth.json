@@ -450,29 +450,28 @@
   "youth2022-p089-g1": {
    "figure": "3.31",
    "categories": [
-    "2015 12-16",
-    "2015 16-18",
-    "2015 18-30",
-    "2018 12-16",
-    "2018 16-18",
-    "2018 18-30",
-    "2020 12-16",
-    "2020 16-18",
-    "2020 18-30"
+    "12-16",
+    "16-18",
+    "18-30"
    ],
    "series": {
-    "": [
+    "2015": [
      4244,
      5547,
-     16966,
+     16966
+    ],
+    "2018": [
      3616,
      4779,
-     17636,
+     17636
+    ],
+    "2020": [
      893,
      1471,
      17740
     ]
    }
   }
- }
+ },
+ "changed_later": "Figure 3.31 was first typed as one list of nine values. After reading Patram's answer it was split into three years. No number was changed."
 }

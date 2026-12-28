@@ -29,10 +29,11 @@ from chhoo.tuning import load_truth, true_values, try_graph
 from graph_test import PAGES, get_pdf
 
 MEASURED = Path("data/measured/checks.json")
+PRINTED_TRUTH = Path("data/printed_truth.json")
 GRAPHS_EACH = 10
 MEASURED_SEEDS, PRINTED_SEEDS = range(6001, 6017), range(5001, 5013)  # never used while building the checks
 WORKERS = 3
-CHECK_FILES = ("axis", "bars", "checking", "colours", "lines", "ocr", "parsing", "printed", "schema", "straighten", "summary", "synthetic", "tuning")
+CHECK_FILES = ("axis", "bars", "checking", "colours", "lines", "ocr", "parsing", "placed", "printed", "schema", "straighten", "summary", "synthetic", "tuning")
 
 
 # ---------- the checks on their own, without Patram ----------
@@ -207,6 +208,36 @@ def real_lines(folder: Path, read_text: ReadText) -> list[str]:
             *compare_lines(alone, with_checks), "  Every graph:", *(f"  {line}" for line in details)]
 
 
+def printed_truth_lines(folder: Path, read_text: ReadText) -> list[str]:
+    """Every number of the test graphs that print their numbers. Rows and columns are compared by place, and the names were compared by eye."""
+    saved = json.loads(PRINTED_TRUTH.read_text(encoding="utf-8"))["graphs"]
+    rows = {row["graph_id"]: row for row in load_readings(folder / "readings.jsonl") if row["graph_id"] in saved}
+    lines = ["Real graphs on the test pages that print their numbers: every number, exact match",
+             "  The true values were typed by an AI assistant (Claude) from the pictures, before it saw these answers. No person has checked them yet."]
+    if not rows:
+        return [*lines, f"  {MISSING}"]
+    checks, count = checks_of(list(rows.values()), read_text), Counter()
+    for name, graph in saved.items():
+        true = [value for values in graph["series"].values() for value in values]
+        whole = try_parse(rows[name]["whole_raw"]) if name in rows else None
+        if whole is None or (len(whole.series), len(whole.categories)) != (len(graph["series"]), len(graph["categories"])):
+            count["not read"] += len(true)
+            continue
+        answers = {(v.series, v.category): v for v in checks[name]}
+        for number, key in zip(true, [(s, c) for s in whole.series for c in whole.categories]):
+            right = whole.values[key] == number
+            level = {"accepted": "checked", "printed": "checked", "found": "found"}.get(answers[key].status, "hidden")
+            count["alone", right] += 1
+            count[level, right] += 1
+            if not right:
+                lines += [f"  Wrong: {name} {key[0]}, {key[1]}: Patram {whole.values[key]}, true {number}. On our page: {level}."]
+    total = sum(len(values) for graph in saved.values() for values in graph["series"].values())
+    say = {"alone": "Patram alone", "checked": "On our page, checked (number and place)", "found": "On our page with the warning 'place not checked'",
+           "hidden": "Hidden on our page"}
+    return [*lines, f"  {len(saved)} graphs, {total} numbers. Not read: {count['not read']}.",
+            *(f"  {text}: {count[level, True]} correct, {count[level, False]} wrong" for level, text in say.items())]
+
+
 def tuning_lines(folder: Path, read_text: ReadText) -> list[str]:
     lines = ["Tuning graphs, answers from Patram (used to build the checks, not a test result)"]
     readings = load_readings(folder / "readings.jsonl")
@@ -218,6 +249,8 @@ def tuning_lines(folder: Path, read_text: ReadText) -> list[str]:
             lines += [f"  {graph['page']}, {graph['figure'][:44]}: the graph was not found or not read"]
             continue
         whole = try_parse(row["whole_raw"])
+        if whole and len(whole.series) == 1 and len({series for series, _ in truth}) == 1:  # one series: no name on the graph, so any name is right
+            truth = {(whole.series[0], category): value for (_, category), value in truth.items()}
         allowed = TOLERANCE_FRACTION * (max(graph["ticks"]) - min(graph["ticks"])) if graph["ticks"] else 0.0
         alone, checked = tally(truth, whole.values if whole else {}, checks_of([row], read_text).get(row["graph_id"], ()), allowed)
         lines += [f"  {graph['page']}, {graph['figure'][:44]}: {len(truth)} true values. Patram alone: {alone.correct} correct, {alone.wrong} wrong. "
@@ -235,7 +268,7 @@ def main(arguments: list[str] | None = None) -> None:
     folder, read_text = chosen.results, load_ocr()
     rows = {name: load_readings(folder / f"{name}.jsonl")
             for name in ("damage", "benchmark", "synthetic_full", "synthetic_4bit", "loads", "readings.areas", "readings")}
-    parts = (check_lines(), damage_lines(rows["damage"]), finding_lines(folder), real_lines(folder, read_text), synthetic_lines(folder, read_text),
+    parts = (check_lines(), damage_lines(rows["damage"]), finding_lines(folder), real_lines(folder, read_text), printed_truth_lines(folder, read_text), synthetic_lines(folder, read_text),
              tuning_lines(folder, read_text), benchmark_lines(rows["benchmark"]),
              precision_lines(rows["synthetic_full"], rows["synthetic_4bit"], rows["loads"]), speed_lines(rows["readings.areas"], rows["readings"]))
     print("\n\n".join("\n".join(part) for part in parts))

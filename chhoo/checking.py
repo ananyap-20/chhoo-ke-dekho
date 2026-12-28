@@ -14,6 +14,7 @@ from chhoo.colours import series_colours, series_masks, to_lab
 from chhoo.lines import measure_points
 from chhoo.ocr import ReadText
 from chhoo.parsing import WholeReading
+from chhoo.placed import numbers_on_graph, place_numbers
 from chhoo.printed import read_printed
 from chhoo.schema import Value
 from chhoo.straighten import straighten
@@ -26,6 +27,7 @@ LEFT_OVER_TILT = math.tan(math.radians(0.2))  # a turned image can still be this
 NAME_MISSING = "The OCR tool did not find this name under the graph."
 DISAGREE = "The measurement and Patram do not agree."
 PRINTED = "printed on the graph, not measured"
+FOUND = "place not checked"
 
 
 @dataclass(frozen=True)
@@ -78,13 +80,37 @@ def compare(series: str, category: str, patram: float | None, measured: Measured
 
 
 def _printed_numbers(image: Image.Image, whole: WholeReading, read_text: ReadText) -> dict[Key, float]:
+    """If the bars or points are seen, the numbers must fit their heights. Only if they are not seen, place and colour decide."""
     try:
         return read_printed(image, whole, read_text)
     except CannotMeasure:
-        return {}
+        return _placed_numbers(image, whole, read_text)
     except Exception:  # one strange graph must not stop a whole book
         logging.exception("Matching the printed numbers failed")
         return {}
+
+
+def _placed_numbers(image: Image.Image, whole: WholeReading, read_text: ReadText) -> dict[Key, float]:
+    try:
+        return {key: whole.values[key] for key in place_numbers(image, whole, read_text)}
+    except Exception:  # one strange graph must not stop a whole book
+        logging.exception("Placing the printed numbers failed")
+        return {}
+
+
+def _found_numbers(image: Image.Image, whole: WholeReading, read_text: ReadText) -> set[Key]:
+    try:
+        return numbers_on_graph(image, whole, read_text)
+    except Exception:  # one strange graph must not stop a whole book
+        logging.exception("Looking for the numbers on the graph failed")
+        return set()
+
+
+def add_found(value: Value, patram: float | None, measured: Measured, found: set[Key]) -> Value:
+    """Last step: the number is on the graph, but nobody could check its place. Never against a measurement."""
+    if value.is_shown or patram is None or measured.value is not None or (value.series, value.category) not in found:
+        return value
+    return Value(value.series, value.category, patram, "found", FOUND)
 
 
 def add_printed(value: Value, patram: float | None, measured: Measured, printed: dict[Key, float]) -> Value:
@@ -110,4 +136,8 @@ def check_graph(image: Image.Image, whole: WholeReading, read_text: ReadText) ->
     if all(measured[key].value is not None or whole.values[key] is None for key in keys):
         return values
     printed = _printed_numbers(image, whole, read_text)
-    return tuple(add_printed(value, whole.values[key], measured[key], printed) for key, value in zip(keys, values))
+    values = tuple(add_printed(value, whole.values[key], measured[key], printed) for key, value in zip(keys, values))
+    if all(value.is_shown for value in values):
+        return values
+    found = _found_numbers(image, whole, read_text)
+    return tuple(add_found(value, whole.values[key], measured[key], found) for key, value in zip(keys, values))

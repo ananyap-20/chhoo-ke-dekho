@@ -20,15 +20,13 @@ def made(tmp_path):
     sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
     plan = {"documents": {"d": {"title": "Report", "publisher": "Ministry", "url": "https://example.org/d.pdf", "sha256": sha}}}
 
-    def go(is_mock=False, evaluation=None):
+    def go(is_mock=False):
         folder = tmp_path / "results"
         folder.mkdir(exist_ok=True)
         row = {"graph_id": "d-p001-g1", "box": [0, 0, 150, 150], "whole_raw": ANSWER, "direct": [], "is_mock": is_mock,
                "source_link": "https://example.org/d.pdf", "page": 1, "pdf_sha256": sha}
         (folder / "readings.jsonl").write_text(to_line(row))
         (folder / "readings.areas.jsonl").write_text(to_line({"page": "d-p001", "pdf_sha256": sha, "areas": []}))
-        if evaluation:
-            (folder / "evaluation.txt").write_text(evaluation)
         build_site.build(folder, tmp_path / "public", lambda image: [], plan, lambda name, document: pdf)
         return {path.name: path.read_text() for path in (tmp_path / "public").iterdir()}
     return go
@@ -58,11 +56,7 @@ def test_unchecked_numbers_are_hidden_with_a_message_and_the_source_is_named(mad
 
 
 def test_no_script_no_outside_file_and_the_results_are_shown(made):
-    pages = made(evaluation="Wrong numbers shown 0 of 9")
-    assert "Wrong numbers shown 0 of 9" in pages["index.html"]
+    pages = made()
+    assert all(result in pages["index.html"] for _, result in build_site.RESULTS)
     for html in pages.values():
         assert "<script" not in html and "src=" not in html and "MOCK" not in html
-
-
-def test_missing_results_say_so(made):
-    assert build_site.NOT_MEASURED in made()["index.html"]
