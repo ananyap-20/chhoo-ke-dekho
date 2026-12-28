@@ -1,0 +1,20 @@
+[
+ {
+  "image": "all_damage_straightened",
+  "question": "abstain",
+  "prompt": "In this graph, what is the value of Girls for 2001? If this cannot be read from the page as asked, say \"I don't know\".",
+  "raw": "{\"Girls for 2001\": \"<illegible_complete></illegible_complete>\"}"
+ },
+ {
+  "image": "clean",
+  "question": "abstain",
+  "prompt": "In this graph, what is the value of Girls for 2001? If this cannot be read from the page as asked, say \"I don't know\".",
+  "raw": "46"
+ },
+ {
+  "image": "tilt_straightened",
+  "question": "abstain",
+  "prompt": "In this graph, what is the value of Girls for 2001? If this cannot be read from the page as asked, say \"I don't know\".",
+  "raw": "45"
+ }
+]

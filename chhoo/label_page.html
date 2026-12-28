@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True values for the test pages</title>
+<style>
+body { font: 18px/1.5 system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 1rem; color: #111; background: #fff; }
+#sheet { position: relative; border: 1px solid #555; }
+#sheet img { display: block; width: 100%; }
+.box { position: absolute; border: 4px solid #c2003a; box-sizing: border-box; }
+.box span { background: #c2003a; color: #fff; font-weight: bold; padding: 0 .5rem; }
+button, input { font: inherit; padding: .3rem .6rem; margin: .15rem; }
+input[type="text"] { width: 8rem; }
+button[aria-pressed="true"] { background: #0b3d91; color: #fff; }
+fieldset { margin: .4rem 0; }
+th, td { padding: .1rem .4rem; text-align: left; }
+#tools { position: sticky; top: 0; background: #fff; border-bottom: 2px solid #555; padding: .5rem 0; z-index: 2; }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>True values for the test pages</h1>
+<details open><summary>How to do it</summary>
+<ol>
+<li>Count the bar and line graphs on the page. Two panels with their own axes are two graphs. Do not count pie charts, maps, tables, drawings, or graphs that mix bars and lines.</li>
+<li>For the one graph the page names, type four values. If a number is printed on the graph, copy it. If not, read it from the axis. Leave a box empty if you cannot tell.</li>
+<li>After the last page, load the Kaggle file <strong>readings.areas.jsonl</strong>. Only then do the computer's boxes appear, and you judge them.</li>
+</ol>
+<p>Full: all bars or lines, axis numbers, names and legend are inside the box. Cut off: some of that is outside. Wrong: not a bar or line graph, two graphs in one box, or a second box on the same graph.</p></details>
+<div id="tools">
+<h2 id="where" tabindex="-1"></h2>
+<div id="work"></div>
+<button id="back" type="button">Previous page</button><button id="next" type="button">Next page</button>
+<span id="load" hidden><label>Kaggle file <input id="file" type="file" accept=".jsonl"></label></span>
+<button id="save" type="button">Download labels</button> <strong id="note" role="status"></strong>
+</div>
+<div id="sheet"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById("data").textContent), key = "graph-truth-" + data.run;
+const el = id => document.getElementById(id), words = { full: "Full", cut: "Cut off", wrong: "Wrong" };
+let state = { answers: {}, areas: null }, at = 0;
+try { state = JSON.parse(localStorage.getItem(key)) || state; } catch (e) { /* start empty */ }
+const answer = page => state.answers[page.page] ||= { count: "", changed: false, graph: { series: ["", ""], categories: ["", ""], values: ["", "", "", ""], axis: ["", ""], printed: false }, verdicts: [], same: null };
+const number = text => { const t = String(text).replace(/,/g, "").replace(/%$/, "").trim(); return t !== "" && isFinite(t) ? Number(t) : null; };
+const bad = text => String(text).trim() !== "" && number(text) === null;
+const which = (page, count) => page.pick % count + 1;
+function problem(page) {
+  const a = answer(page), g = a.graph;
+  if (!/^\d{1,2}$/.test(String(a.count).trim())) return "Type the number of graphs.";
+  if (Number(a.count) === 0) return "";
+  if ([...g.values, ...g.axis].some(bad)) return "Values must be numbers.";
+  if (g.values.some(v => number(v) !== null) && (!g.categories[0].trim() || !g.categories[1].trim())) return "Type the first and last name under the graph.";
+  if (g.axis.some(v => number(v) !== null) && !(number(g.axis[0]) < number(g.axis[1]) && number(g.axis[0]) !== null)) return "Type both axis numbers, the smaller one first.";
+  if (g.axis.every(v => number(v) === null) && g.values.some(v => number(v) !== null) && !g.printed) return "Without axis numbers, the values must be printed on the graph. Tick the box or leave the values empty.";
+  return "";
+}
+const typed = () => data.pages.every(p => !problem(p));
+const judged = page => state.areas && state.areas[page.page].every((_, i) => answer(page).verdicts[i]);
+const finished = () => typed() && state.areas && data.pages.every(judged);
+function keep() {
+  try { localStorage.setItem(key, JSON.stringify(state)); }
+  catch (e) { el("note").textContent = "This browser cannot remember answers. Do not close the page."; return; }
+  status();
+}
+function status() {
+  const open = data.pages.filter(p => problem(p) || (state.areas && !judged(p)));
+  el("note").textContent = open.length ? `${open.length} pages left. ${problem(data.pages[at])}` : finished() ? "All done. Download the labels." : "All pages typed. Now load the Kaggle file.";
+  el("load").hidden = !typed() || !!state.areas;
+  el("save").textContent = finished() ? "Download labels" : "Download what I have so far";
+  el("back").disabled = at === 0; el("next").disabled = at === data.pages.length - 1;
+}
+function field(label, value, set, name) {
+  const input = document.createElement("input"); input.type = "text"; input.value = value; input.setAttribute("aria-label", label); input.name = name;
+  input.oninput = () => { set(input.value); if (state.areas) answer(data.pages[at]).changed = true; keep(); };
+  return input;
+}
+function row(...cells) { const tr = document.createElement("tr"); for (const c of cells) { const td = document.createElement("td"); td.append(c); tr.append(td); } return tr; }
+function form(page) {
+  const a = answer(page), g = a.graph, work = el("work"); work.textContent = "";
+  const count = document.createElement("label"); count.append("1. How many bar or line graphs? ", field("How many bar or line graphs", a.count, v => { a.count = v; graph(); }, "count"));
+  const part = document.createElement("div"); work.append(count, part);
+  function graph() {
+    part.textContent = "";
+    const n = Number(a.count);
+    if (!/^\d{1,2}$/.test(String(a.count).trim()) || n === 0) return;
+    const title = document.createElement("p"), table = document.createElement("table");
+    title.textContent = `2. ${n === 1 ? "The graph" : `Graph ${which(page, n)}, counted from the top, then from left to right`}: type names and values. One series: fill only the first row, its name can stay empty.`;
+    const f = (label, list, i, name) => field(label, list[i], v => { list[i] = v; }, name + i);
+    table.append(row("Series", f("First name under the graph", g.categories, 0, "category"), f("Last name under the graph", g.categories, 1, "category")),
+      row(f("First series in the legend", g.series, 0, "series"), f("First series, first name: value", g.values, 0, "value"), f("First series, last name: value", g.values, 1, "value")),
+      row(f("Last series in the legend", g.series, 1, "series"), f("Last series, first name: value", g.values, 2, "value"), f("Last series, last name: value", g.values, 3, "value")),
+      row("Lowest and highest number on the value axis (empty if none)", f("Lowest axis number", g.axis, 0, "axis"), f("Highest axis number", g.axis, 1, "axis")));
+    const tick = document.createElement("input"), label = document.createElement("label"); tick.type = "checkbox"; tick.checked = g.printed; tick.name = "printed";
+    tick.onchange = () => { g.printed = tick.checked; if (state.areas) a.changed = true; keep(); };
+    label.append(tick, " The values are printed on the graph"); part.append(title, table, label);
+  }
+  graph(); if (state.areas) judge(page, work);
+}
+function choice(text, on, act) { const b = document.createElement("button"); b.type = "button"; b.textContent = text; b.setAttribute("aria-pressed", on); b.onclick = () => { act(); keep(); show(); }; return b; }
+function judge(page, work) {
+  const a = answer(page), areas = state.areas[page.page], n = Number(a.count);
+  const text = document.createElement("p"); text.textContent = areas.length ? "3. Judge each box." : "3. The computer found no graph here."; work.append(text);
+  areas.forEach((area, i) => {
+    const group = document.createElement("fieldset"), legend = document.createElement("legend"); legend.textContent = `Box ${i + 1}`; group.append(legend);
+    for (const [value, label] of Object.entries(words)) group.append(choice(label, a.verdicts[i] === value, () => { a.verdicts[i] = value; }));
+    if (n > 0) group.append(choice(n === 1 ? "This is the graph I typed" : `This is graph ${which(page, n)}`, a.same === i, () => { a.same = a.same === i ? null : i; }));
+    work.append(group);
+  });
+  if (a.verdicts.filter(v => v === "full" || v === "cut").length > n) { const w = document.createElement("strong"); w.textContent = "You marked more graphs than you counted. Please check."; work.append(w); }
+}
+function show() {
+  const page = data.pages[at];
+  el("where").textContent = `${page.page} (${at + 1} of ${data.pages.length})`;
+  const image = document.createElement("img"); image.src = data.pictures[page.page]; image.alt = `Page image, ${page.page}`;
+  el("sheet").textContent = ""; el("sheet").append(image);
+  if (state.areas) state.areas[page.page].forEach((area, i) => {
+    const box = document.createElement("div"), tag = document.createElement("span"), [l, t, r, b] = area.place;
+    box.className = "box"; tag.textContent = i + 1; box.append(tag);
+    Object.assign(box.style, { left: l + "%", top: t + "%", width: r - l + "%", height: b - t + "%" }); el("sheet").append(box);
+  });
+  form(page); status();
+}
+function go(step) { at += step; show(); el("where").focus(); scrollTo(0, 0); }
+el("back").onclick = () => go(-1); el("next").onclick = () => go(1);
+el("file").onchange = async () => {
+  try {
+    const rows = (await el("file").files[0].text()).split("\n").filter(Boolean).map(line => JSON.parse(line)), areas = {};
+    for (const page of data.pages) {
+      const found = rows.find(r => r.page === page.page);
+      if (!found) throw new Error(`The file has no result for ${page.page}.`);
+      areas[page.page] = found.areas.filter(a => a.kind === "bar" || a.kind === "line").map(a => ({ box: a.box, place: a.box.map((v, i) => 100 * v / found.size[i % 2]) }));
+    }
+    state.areas = areas; at = 0; keep(); show();
+  } catch (error) { el("note").textContent = `This file cannot be used. ${error.message}`; }
+};
+el("save").onclick = () => {
+  const pages = data.pages.filter(p => !problem(p)).map(p => {
+    const a = answer(p), g = a.graph, count = Number(a.count), areas = state.areas ? state.areas[p.page] : [], values = g.values.map(number);
+    const axis = g.axis.map(number), one = g.values.slice(2).every(v => number(v) === null);
+    return { page: p.page, group: "test", count, count_changed: a.changed, judged: !!judged(p),
+      areas: areas.map((area, i) => ({ box: area.box, verdict: a.verdicts[i] || null })),
+      graph: count && values.some(v => v !== null) ? { which: which(p, count), series: g.series.map(s => s.trim()).map((s, i, all) => one ? all[0] : s), categories: g.categories.map(c => c.trim()), values,
+        axis: axis.some(v => v === null) ? null : axis, printed: g.printed, box: a.same === null || !areas[a.same] ? null : areas[a.same].box } : null };
+  });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify({ run: data.run, finished: !!finished(), pages }, null, 1)], { type: "application/json" }));
+  link.download = "graph_labels.json"; link.click();
+};
+show();
+</script>
+</body>
+</html>

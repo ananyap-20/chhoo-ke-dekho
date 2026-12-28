@@ -1,0 +1,433 @@
+{
+ "note": "MOCK: planned sample answers made from the synthetic truth. They are NOT Patram output for these images.",
+ "deliberate_mistakes": {
+  "synthetic-p001-g1": "No mistake, but the JSON is inside a code fence",
+  "synthetic-p002-g1": "IX: the direct answer is 33, the JSON says 31",
+  "synthetic-p006-g1": "Week 3 is unclear in the JSON",
+  "synthetic-p009-g1": "Rice, Mar: JSON and direct answer agree on a wrong value (26, true 62)",
+  "synthetic-p012-g1": "2021: JSON says 185, true 165",
+  "synthetic-p014-g1": "Thu is hidden by ink. The JSON gives a confident wrong 1 (true 8)",
+  "synthetic-p018-g1": "Copies the wrong values Patram gave on the ORIGINAL image (see data/observed). Girls 2001: 30, direct 58, true 46",
+  "synthetic-p019-g1": "Girls 2001 is hidden by ink in the bar colour. Confident wrong 58 in both (true 46)"
+ },
+ "pages": {
+  "synthetic-p001": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p002": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p003": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p004": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p005": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p006": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p007": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p008": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p009": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p010": [
+   [
+    140,
+    300,
+    1134,
+    1010
+   ]
+  ],
+  "synthetic-p011": [
+   [
+    140,
+    300,
+    1134,
+    1010
+   ]
+  ],
+  "synthetic-p012": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p013": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p014": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p015": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p016": [
+   [
+    140,
+    300,
+    1123,
+    994
+   ]
+  ],
+  "synthetic-p017": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ],
+  "synthetic-p018": [
+   [
+    140,
+    300,
+    1123,
+    994
+   ]
+  ],
+  "synthetic-p019": [
+   [
+    140,
+    300,
+    1100,
+    960
+   ]
+  ]
+ },
+ "graphs": {
+  "synthetic-p001-g1": {
+   "whole": "```json\n{\"graph_type\": \"bar\", \"title\": \"Rainfall in a town\", \"x_axis\": {\"label\": \"Month\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Rainfall\", \"unit\": \"mm\", \"ticks\": [0, 20, 40, 60, 80, 100]}, \"series\": [\"Rainfall\"], \"categories\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"], \"values\": {\"Rainfall\": [12, 18, 35, 47, 64, 91]}}\n```",
+   "direct": {
+    "Rainfall": {
+     "Jan": "12",
+     "Feb": "18",
+     "Mar": "35",
+     "Apr": "47",
+     "May": "64",
+     "Jun": "91"
+    }
+   }
+  },
+  "synthetic-p002-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Students in each class\", \"x_axis\": {\"label\": \"Class\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Students\", \"unit\": \"\", \"ticks\": [0, 10, 20, 30, 40, 50]}, \"series\": [\"Students\"], \"categories\": [\"VI\", \"VII\", \"VIII\", \"IX\", \"X\"], \"values\": {\"Students\": [42, 38, 45, 31, 27]}}",
+   "direct": {
+    "Students": {
+     "VI": "42",
+     "VII": "38",
+     "VIII": "45",
+     "IX": "33",
+     "X": "27"
+    }
+   }
+  },
+  "synthetic-p003-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Wheat harvest\", \"x_axis\": {\"label\": \"Year\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Harvest\", \"unit\": \"tonnes\", \"ticks\": [0, 1, 2, 3, 4, 5]}, \"series\": [\"Harvest\"], \"categories\": [\"2019\", \"2020\", \"2021\", \"2022\"], \"values\": {\"Harvest\": [2.4, 3.1, 2.8, 4.3]}}",
+   "direct": {
+    "Harvest": {
+     "2019": "2.4",
+     "2020": "3.1",
+     "2021": "2.8",
+     "2022": "4.3"
+    }
+   }
+  },
+  "synthetic-p004-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Literacy rate\", \"x_axis\": {\"label\": \"District\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Literacy\", \"unit\": \"%\", \"ticks\": [50, 60, 70, 80, 90, 100]}, \"series\": [\"Literacy\"], \"categories\": [\"A\", \"B\", \"C\", \"D\"], \"values\": {\"Literacy\": [68, 74, 81, 93]}}",
+   "direct": {
+    "Literacy": {
+     "A": "68",
+     "B": "74",
+     "C": "81",
+     "D": "93"
+    }
+   }
+  },
+  "synthetic-p005-g1": {
+   "whole": "{\"graph_type\": \"line\", \"title\": \"Temperature in a week\", \"x_axis\": {\"label\": \"Day\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Temperature\", \"unit\": \"°C\", \"ticks\": [0, 10, 20, 30, 40]}, \"series\": [\"Temperature\"], \"categories\": [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], \"values\": {\"Temperature\": [22, 25, 31, 28, 24]}}",
+   "direct": {
+    "Temperature": {
+     "Mon": "22",
+     "Tue": "25",
+     "Wed": "31",
+     "Thu": "28",
+     "Fri": "24"
+    }
+   }
+  },
+  "synthetic-p006-g1": {
+   "whole": "{\"graph_type\": \"line\", \"title\": \"Height of a plant\", \"x_axis\": {\"label\": \"Week\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Height\", \"unit\": \"cm\", \"ticks\": [0, 5, 10, 15, 20, 25]}, \"series\": [\"Height\"], \"categories\": [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\"], \"values\": {\"Height\": [3, 6, \"unclear\", 15, 19, 22]}}",
+   "direct": {
+    "Height": {
+     "1": "3",
+     "2": "6",
+     "3": "10",
+     "4": "15",
+     "5": "19",
+     "6": "22"
+    }
+   }
+  },
+  "synthetic-p007-g1": {
+   "whole": "{\"graph_type\": \"line\", \"title\": \"Runs in two matches\", \"x_axis\": {\"label\": \"Overs\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Runs\", \"unit\": \"\", \"ticks\": [0, 50, 100, 150, 200]}, \"series\": [\"Team A\", \"Team B\"], \"categories\": [\"5\", \"10\", \"15\", \"20\"], \"values\": {\"Team A\": [38, 85, 120, 176], \"Team B\": [45, 72, 134, 158]}}",
+   "direct": {
+    "Team A": {
+     "5": "38",
+     "10": "85",
+     "15": "120",
+     "20": "176"
+    },
+    "Team B": {
+     "5": "45",
+     "10": "72",
+     "15": "134",
+     "20": "158"
+    }
+   }
+  },
+  "synthetic-p008-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Boys and girls in a school\", \"x_axis\": {\"label\": \"Year\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Children\", \"unit\": \"\", \"ticks\": [0, 100, 200, 300, 400]}, \"series\": [\"Boys\", \"Girls\"], \"categories\": [\"2021\", \"2022\", \"2023\"], \"values\": {\"Boys\": [210, 245, 280], \"Girls\": [190, 255, 310]}}",
+   "direct": {
+    "Boys": {
+     "2021": "210",
+     "2022": "245",
+     "2023": "280"
+    },
+    "Girls": {
+     "2021": "190",
+     "2022": "255",
+     "2023": "310"
+    }
+   }
+  },
+  "synthetic-p009-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Rice and wheat sold\", \"x_axis\": {\"label\": \"Month\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Sales\", \"unit\": \"kg\", \"ticks\": [0, 20, 40, 60, 80]}, \"series\": [\"Rice\", \"Wheat\"], \"categories\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\"], \"values\": {\"Rice\": [55, 48, 26, 70], \"Wheat\": [33, 41, 37, 52]}}",
+   "direct": {
+    "Rice": {
+     "Jan": "55",
+     "Feb": "48",
+     "Mar": "26",
+     "Apr": "70"
+    },
+    "Wheat": {
+     "Jan": "33",
+     "Feb": "41",
+     "Mar": "37",
+     "Apr": "52"
+    }
+   }
+  },
+  "synthetic-p010-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Favourite sport\", \"x_axis\": {\"label\": \"Sport\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Votes\", \"unit\": \"\", \"ticks\": [0, 5, 10, 15, 20, 25]}, \"series\": [\"Votes\"], \"categories\": [\"Cricket\", \"Football\", \"Kabaddi\", \"Hockey\"], \"values\": {\"Votes\": [23, 14, 18, 9]}}",
+   "direct": {
+    "Votes": {
+     "Cricket": "23",
+     "Football": "14",
+     "Kabaddi": "18",
+     "Hockey": "9"
+    }
+   }
+  },
+  "synthetic-p011-g1": {
+   "whole": "{\"graph_type\": \"line\", \"title\": \"Water level in a tank\", \"x_axis\": {\"label\": \"Hour\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Level\", \"unit\": \"cm\", \"ticks\": [0, 20, 40, 60, 80, 100]}, \"series\": [\"Level\"], \"categories\": [\"1\", \"2\", \"3\", \"4\", \"5\"], \"values\": {\"Level\": [90, 74, 55, 41, 22]}}",
+   "direct": {
+    "Level": {
+     "1": "90",
+     "2": "74",
+     "3": "55",
+     "4": "41",
+     "5": "22"
+    }
+   }
+  },
+  "synthetic-p012-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Trees planted\", \"x_axis\": {\"label\": \"Year\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Trees\", \"unit\": \"\", \"ticks\": [0, 50, 100, 150, 200, 250]}, \"series\": [\"Trees\"], \"categories\": [\"2020\", \"2021\", \"2022\", \"2023\"], \"values\": {\"Trees\": [120, 185, 140, 230]}}",
+   "direct": {
+    "Trees": {
+     "2020": "120",
+     "2021": "165",
+     "2022": "140",
+     "2023": "230"
+    }
+   }
+  },
+  "synthetic-p013-g1": {
+   "whole": "{\"graph_type\": \"line\", \"title\": \"Winter night temperature\", \"x_axis\": {\"label\": \"Night\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Temperature\", \"unit\": \"°C\", \"ticks\": [-10, -5, 0, 5, 10]}, \"series\": [\"Temperature\"], \"categories\": [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], \"values\": {\"Temperature\": [4, 1, -3, -6, 2]}}",
+   "direct": {
+    "Temperature": {
+     "Mon": "4",
+     "Tue": "1",
+     "Wed": "-3",
+     "Thu": "-6",
+     "Fri": "2"
+    }
+   }
+  },
+  "synthetic-p014-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Books read in a week\", \"x_axis\": {\"label\": \"Day\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Books\", \"unit\": \"\", \"ticks\": [0, 2, 4, 6, 8, 10]}, \"series\": [\"Books read\"], \"categories\": [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"], \"values\": {\"Books read\": [4, 7, 5, 1, 6]}}",
+   "direct": {
+    "Books read": {
+     "Mon": "4",
+     "Tue": "7",
+     "Wed": "5",
+     "Thu": "about 10",
+     "Fri": "6"
+    }
+   }
+  },
+  "synthetic-p015-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Literacy Rate in a State\", \"x_axis\": {\"label\": \"Census year\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Literacy rate\", \"unit\": \"%\", \"ticks\": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90]}, \"series\": [\"Boys\", \"Girls\"], \"categories\": [\"1981\", \"1991\", \"2001\", \"2011\"], \"values\": {\"Boys\": [47, 58, 71, 77], \"Girls\": [23, 31, 46, 62]}}",
+   "direct": {
+    "Boys": {
+     "1981": "47",
+     "1991": "58",
+     "2001": "71",
+     "2011": "77"
+    },
+    "Girls": {
+     "1981": "23",
+     "1991": "31",
+     "2001": "46",
+     "2011": "62"
+    }
+   }
+  },
+  "synthetic-p016-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Literacy Rate in a State\", \"x_axis\": {\"label\": \"Census year\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Literacy rate\", \"unit\": \"%\", \"ticks\": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90]}, \"series\": [\"Boys\", \"Girls\"], \"categories\": [\"1981\", \"1991\", \"2001\", \"2011\"], \"values\": {\"Boys\": [47, 58, 71, 77], \"Girls\": [23, 31, 46, 62]}}",
+   "direct": {
+    "Boys": {
+     "1981": "47",
+     "1991": "58",
+     "2001": "71",
+     "2011": "77"
+    },
+    "Girls": {
+     "1981": "23",
+     "1991": "31",
+     "2001": "46",
+     "2011": "62"
+    }
+   }
+  },
+  "synthetic-p017-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Literacy Rate in a State\", \"x_axis\": {\"label\": \"Census year\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Literacy rate\", \"unit\": \"%\", \"ticks\": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90]}, \"series\": [\"Boys\", \"Girls\"], \"categories\": [\"1981\", \"1991\", \"2001\", \"2011\"], \"values\": {\"Boys\": [47, 58, 71, 77], \"Girls\": [23, 31, 46, 62]}}",
+   "direct": {
+    "Boys": {
+     "1981": "47",
+     "1991": "58",
+     "2001": "71",
+     "2011": "77"
+    },
+    "Girls": {
+     "1981": "23",
+     "1991": "31",
+     "2001": "46",
+     "2011": "62"
+    }
+   }
+  },
+  "synthetic-p018-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Literacy Rate in a State\", \"x_axis\": {\"label\": \"Census year\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Literacy rate\", \"unit\": \"%\", \"ticks\": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90]}, \"series\": [\"Boys\", \"Girls\"], \"categories\": [\"1981\", \"1991\", \"2001\", \"2011\"], \"values\": {\"Boys\": [46, 56, 68, 74], \"Girls\": [22, 29, 30, 58]}}",
+   "direct": {
+    "Boys": {
+     "1981": "47",
+     "1991": "58",
+     "2001": "71",
+     "2011": "77"
+    },
+    "Girls": {
+     "1981": "23",
+     "1991": "31",
+     "2001": "roughly 58% (about 57-58%)",
+     "2011": "62"
+    }
+   }
+  },
+  "synthetic-p019-g1": {
+   "whole": "{\"graph_type\": \"bar\", \"title\": \"Literacy Rate in a State\", \"x_axis\": {\"label\": \"Census year\", \"unit\": \"\"}, \"y_axis\": {\"label\": \"Literacy rate\", \"unit\": \"%\", \"ticks\": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90]}, \"series\": [\"Boys\", \"Girls\"], \"categories\": [\"1981\", \"1991\", \"2001\", \"2011\"], \"values\": {\"Boys\": [47, 58, 71, 77], \"Girls\": [23, 31, 58, 62]}}",
+   "direct": {
+    "Boys": {
+     "1981": "47",
+     "1991": "58",
+     "2001": "71",
+     "2011": "77"
+    },
+    "Girls": {
+     "1981": "23",
+     "1991": "31",
+     "2001": "58",
+     "2011": "62"
+    }
+   }
+  }
+ }
+}

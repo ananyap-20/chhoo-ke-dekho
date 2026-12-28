@@ -1,0 +1,353 @@
+{
+ "code": "27272263f6080269",
+ "date": "2026-12-27",
+ "graphs": {
+  "measured": 160,
+  "printed": 120
+ },
+ "measured": {
+  "bar: correct answer shown": 567,
+  "bar: wrong answer hidden": 4050,
+  "covered: correct answer hidden": 80,
+  "covered: wrong answer hidden": 640,
+  "line: correct answer shown": 274,
+  "line: wrong answer hidden": 1926,
+  "line: correct answer hidden": 47,
+  "bar: correct answer hidden": 108
+ },
+ "printed": {
+  "printed number at the right bar hidden": 559,
+  "wrong answers tried": 5976,
+  "printed number at the right bar shown": 199
+ },
+ "tuning": [
+  {
+   "figure": "Figure 3.1: Infant Mortality Rate",
+   "page": "wm2023-p040",
+   "crops": [
+    {
+     "values": 26,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 178,
+     "wrong_shown": 0
+    },
+    {
+     "values": 26,
+     "measured": 4,
+     "printed": 0,
+     "wrong_tried": 178,
+     "wrong_shown": 3
+    },
+    {
+     "values": 26,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 178,
+     "wrong_shown": 0
+    },
+    {
+     "values": 26,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 178,
+     "wrong_shown": 0
+    },
+    {
+     "values": 26,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 178,
+     "wrong_shown": 0
+    }
+   ]
+  },
+  {
+   "figure": "Figure 3.3: Maternal Mortality Ratio",
+   "page": "wm2023-p043",
+   "crops": [
+    {
+     "values": 9,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 62,
+     "wrong_shown": 0
+    },
+    {
+     "values": 9,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 62,
+     "wrong_shown": 0
+    },
+    {
+     "values": 9,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 62,
+     "wrong_shown": 0
+    },
+    {
+     "values": 9,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 62,
+     "wrong_shown": 0
+    },
+    {
+     "values": 9,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 62,
+     "wrong_shown": 0
+    }
+   ]
+  },
+  {
+   "figure": "Figure 6.1: Women in the Central Council of Ministers (%)",
+   "page": "wm2023-p135",
+   "crops": [
+    {
+     "values": 17,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 115,
+     "wrong_shown": 0
+    },
+    {
+     "values": 17,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 115,
+     "wrong_shown": 0
+    },
+    {
+     "values": 17,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 115,
+     "wrong_shown": 0
+    },
+    {
+     "values": 17,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 115,
+     "wrong_shown": 0
+    },
+    {
+     "values": 17,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 115,
+     "wrong_shown": 0
+    }
+   ]
+  },
+  {
+   "figure": "Figure 3.2: Percent Share of Youth & Elderly Population in Total Population",
+   "page": "youth2022-p045",
+   "crops": [
+    {
+     "values": 16,
+     "measured": 0,
+     "printed": 3,
+     "wrong_tried": 110,
+     "wrong_shown": 0
+    },
+    {
+     "values": 16,
+     "measured": 0,
+     "printed": 3,
+     "wrong_tried": 110,
+     "wrong_shown": 0
+    },
+    {
+     "values": 16,
+     "measured": 0,
+     "printed": 3,
+     "wrong_tried": 110,
+     "wrong_shown": 0
+    },
+    {
+     "values": 16,
+     "measured": 0,
+     "printed": 3,
+     "wrong_tried": 110,
+     "wrong_shown": 0
+    },
+    {
+     "values": 16,
+     "measured": 0,
+     "printed": 3,
+     "wrong_tried": 110,
+     "wrong_shown": 0
+    }
+   ]
+  },
+  {
+   "figure": "Figure 3.5: Age-Specific Fertility Rates",
+   "page": "youth2022-p051",
+   "crops": [
+    {
+     "values": 1,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 6,
+     "wrong_shown": 0
+    },
+    {
+     "values": 1,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 6,
+     "wrong_shown": 0
+    },
+    {
+     "values": 1,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 6,
+     "wrong_shown": 0
+    },
+    {
+     "values": 1,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 6,
+     "wrong_shown": 0
+    },
+    {
+     "values": 1,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 6,
+     "wrong_shown": 0
+    }
+   ]
+  },
+  {
+   "figure": "Figure 3.8: Literacy Rate Trends",
+   "page": "youth2022-p059",
+   "crops": [
+    {
+     "values": 15,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    },
+    {
+     "values": 15,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    },
+    {
+     "values": 15,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    },
+    {
+     "values": 15,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    },
+    {
+     "values": 15,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    }
+   ]
+  },
+  {
+   "figure": "Figure 3.9: Literacy rate in the age group 15-19, 20-24 & 25-34",
+   "page": "youth2022-p059",
+   "crops": [
+    {
+     "values": 15,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    },
+    {
+     "values": 15,
+     "measured": 15,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    },
+    {
+     "values": 15,
+     "measured": 15,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    },
+    {
+     "values": 15,
+     "measured": 15,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    },
+    {
+     "values": 15,
+     "measured": 15,
+     "printed": 0,
+     "wrong_tried": 105,
+     "wrong_shown": 0
+    }
+   ]
+  },
+  {
+   "figure": "Figure 3.24: Persons aged 15-29 participating in a day in unpaid and paid activities (%)",
+   "page": "youth2022-p080",
+   "crops": [
+    {
+     "values": 18,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 126,
+     "wrong_shown": 0
+    },
+    {
+     "values": 18,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 126,
+     "wrong_shown": 0
+    },
+    {
+     "values": 18,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 126,
+     "wrong_shown": 0
+    },
+    {
+     "values": 18,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 126,
+     "wrong_shown": 0
+    },
+    {
+     "values": 18,
+     "measured": 0,
+     "printed": 0,
+     "wrong_tried": 126,
+     "wrong_shown": 0
+    }
+   ]
+  }
+ ]
+}

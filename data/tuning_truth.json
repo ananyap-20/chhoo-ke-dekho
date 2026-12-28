@@ -1,0 +1,457 @@
+{
+ "about": "True values of the 8 graphs on the TUNING pages, used to build and try the checks. Not a test result. Boxes were marked by hand. No Patram answer was used.",
+ "graphs": [
+  {
+   "page": "wm2023-p040",
+   "figure": "Figure 3.1: Infant Mortality Rate",
+   "graph_type": "bar",
+   "box": [
+    455,
+    1195,
+    1175,
+    1640
+   ],
+   "ticks": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "categories": [
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "values": {
+    "Male": [
+     52,
+     49,
+     46,
+     43,
+     41,
+     39,
+     37,
+     35,
+     33,
+     32,
+     32,
+     30,
+     28
+    ],
+    "Female": [
+     55,
+     52,
+     49,
+     46,
+     44,
+     42,
+     40,
+     39,
+     36,
+     34,
+     33,
+     31,
+     28
+    ]
+   },
+   "truth_from": "Table 2.5 of the same report, PDF page 49",
+   "known_problem": "The bars are drawn about 0.7 lower than the numbers in the table, and a line crosses the bars."
+  },
+  {
+   "page": "wm2023-p043",
+   "figure": "Figure 3.3: Maternal Mortality Ratio",
+   "graph_type": "line",
+   "box": [
+    100,
+    575,
+    800,
+    1035
+   ],
+   "ticks": [],
+   "categories": [
+    "2004-06",
+    "2007-09",
+    "2010-12",
+    "2011-13",
+    "2014-16",
+    "2015-17",
+    "2016-18",
+    "2017-19",
+    "2018-20"
+   ],
+   "values": {
+    "Maternal Mortality Ratio": [
+     254,
+     212,
+     178,
+     130,
+     130,
+     122,
+     113,
+     103,
+     97
+    ]
+   },
+   "truth_from": "Numbers printed on the graph",
+   "known_problem": "No value axis, and the category names are turned on their side."
+  },
+  {
+   "page": "wm2023-p135",
+   "figure": "Figure 6.1: Women in the Central Council of Ministers (%)",
+   "graph_type": "line",
+   "box": [
+    100,
+    290,
+    1110,
+    760
+   ],
+   "ticks": [],
+   "categories": [
+    "1998",
+    "2002",
+    "2004",
+    "2009",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023"
+   ],
+   "values": {
+    "Women": [
+     9.52,
+     10.96,
+     10.29,
+     8.97,
+     10.53,
+     10.81,
+     15.38,
+     15.56,
+     17.78,
+     12.0,
+     12.0,
+     12.16,
+     10.53,
+     9.26,
+     14.1,
+     14.47,
+     13.7
+    ]
+   },
+   "truth_from": "Numbers printed on the graph",
+   "known_problem": "No value axis, and pictures of heads take the place of points."
+  },
+  {
+   "page": "youth2022-p045",
+   "figure": "Figure 3.2: Percent Share of Youth & Elderly Population in Total Population",
+   "graph_type": "line",
+   "box": [
+    94,
+    589,
+    1162,
+    1044
+   ],
+   "ticks": [],
+   "categories": [
+    "1991",
+    "1996",
+    "2001",
+    "2006",
+    "2011",
+    "2016",
+    "2021",
+    "2026",
+    "2031",
+    "2036"
+   ],
+   "values": {
+    "Youth": [
+     26.6,
+     null,
+     26.6,
+     null,
+     27.6,
+     27.9,
+     27.2,
+     25.8,
+     24.1,
+     22.7
+    ],
+    "Elderly": [
+     6.8,
+     null,
+     7.4,
+     null,
+     8.6,
+     9.2,
+     10.1,
+     11.4,
+     13.1,
+     14.9
+    ]
+   },
+   "truth_from": "Numbers printed on the graph",
+   "known_problem": "No value axis. Two years have no point."
+  },
+  {
+   "page": "youth2022-p051",
+   "figure": "Figure 3.5: Age-Specific Fertility Rates",
+   "graph_type": "line",
+   "box": [
+    122,
+    782,
+    1151,
+    1225
+   ],
+   "ticks": [
+    0,
+    50,
+    100,
+    150,
+    200,
+    250,
+    300
+   ],
+   "categories": [
+    "1971",
+    "1981",
+    "1991",
+    "2001",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019"
+   ],
+   "values": {
+    "15-19": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10.6
+    ],
+    "20.24": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "25-29": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "truth_from": "Only one value is given in the text of the same page",
+   "known_problem": "The points of two series have almost the same colour."
+  },
+  {
+   "page": "youth2022-p059",
+   "figure": "Figure 3.8: Literacy Rate Trends",
+   "graph_type": "line",
+   "box": [
+    118,
+    285,
+    1138,
+    707
+   ],
+   "ticks": [],
+   "categories": [
+    "1971",
+    "1981",
+    "1991",
+    "2001",
+    "2011"
+   ],
+   "values": {
+    "Male": [
+     45.9,
+     53.5,
+     64,
+     75.3,
+     80.9
+    ],
+    "Female": [
+     22,
+     28.5,
+     39,
+     53.7,
+     64.7
+    ],
+    "Person": [
+     34.4,
+     41.4,
+     52,
+     64.9,
+     73
+    ]
+   },
+   "truth_from": "Numbers printed on the graph",
+   "known_problem": "No value axis, and the numbers are printed on top of the points."
+  },
+  {
+   "page": "youth2022-p059",
+   "figure": "Figure 3.9: Literacy rate in the age group 15-19, 20-24 & 25-34",
+   "graph_type": "bar",
+   "box": [
+    118,
+    1015,
+    1138,
+    1392
+   ],
+   "ticks": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "categories": [
+    "1971",
+    "1981",
+    "1991",
+    "2001",
+    "2011"
+   ],
+   "values": {
+    "15-19": [
+     51.3,
+     55.4,
+     65.8,
+     79.3,
+     88.8
+    ],
+    "20-24": [
+     44.7,
+     52,
+     57.8,
+     73.2,
+     83.2
+    ],
+    "25-34": [
+     34.8,
+     45.1,
+     50.8,
+     64.5,
+     75.3
+    ]
+   },
+   "truth_from": "Numbers printed on the graph",
+   "known_problem": ""
+  },
+  {
+   "page": "youth2022-p080",
+   "figure": "Figure 3.24: Persons aged 15-29 participating in a day in unpaid and paid activities (%)",
+   "graph_type": "bar",
+   "box": [
+    119,
+    940,
+    1120,
+    1541
+   ],
+   "ticks": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "categories": [
+    "All unpaid Rural",
+    "All paid Rural",
+    "All unpaid Urban",
+    "All paid Urban",
+    "All unpaid Rural+Urban",
+    "All paid Rural+Urban"
+   ],
+   "values": {
+    "Male": [
+     43.4,
+     50.9,
+     30.8,
+     51.2,
+     39.4,
+     51.0
+    ],
+    "Female": [
+     90.2,
+     12.3,
+     81.0,
+     13.5,
+     87.5,
+     12.7
+    ],
+    "Person": [
+     67.2,
+     31.3,
+     55.0,
+     33.1,
+     63.4,
+     31.9
+    ]
+   },
+   "truth_from": "Numbers printed on the graph",
+   "known_problem": "The category names stand in two rows."
+  }
+ ]
+}

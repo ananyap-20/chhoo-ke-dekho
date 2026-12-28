@@ -1,0 +1,79 @@
+{
+ "about": "Pages for testing automatic graph finding. Chosen by looking at small page previews, before Heron or Patram saw any test page.",
+ "how_chosen": [
+  "wm2023: every page with a clear bar or line graph is a test page. Pages 40 (bars mixed with a line), 43 and 135 (unusual graphs) are used for tuning.",
+  "wm2023 page 179 is skipped because its graph is credited to UN Women. Map pages are skipped because the maps are credited to a private company.",
+  "youth2022: test pages with graphs are every third graph page, so they were not hand-picked.",
+  "Pages without graphs have pie or round charts, drawings, photos, tables or text."
+ ],
+ "documents": {
+  "wm2023": {
+   "title": "Women and Men in India 2023",
+   "publisher": "National Statistical Office, MoSPI, Government of India",
+   "url": "https://mospi.gov.in/sites/default/files/reports_and_publication/statistical_publication/Women_Men/mw23/CompetePublication_WM2023.pdf",
+   "sha256": "fd8b54487c8e6da7984672c63179cbfe15102f9706311fb95989810ab8732e65"
+  },
+  "youth2022": {
+   "title": "Youth in India 2022",
+   "publisher": "National Statistical Office, MoSPI, Government of India",
+   "url": "https://mospi.gov.in/sites/default/files/publication_reports/Youth_in_India_2022.pdf",
+   "sha256": "7fa46135c2169e42b1bd39b7ec811f06660ad75d4bf5b3a66721580c6f8900ef"
+  }
+ },
+ "test_with_graphs": {
+  "wm2023": [
+   28,
+   29,
+   30,
+   42,
+   70,
+   72,
+   95,
+   96,
+   102,
+   137,
+   153
+  ],
+  "youth2022": [
+   42,
+   49,
+   54,
+   61,
+   65,
+   68,
+   78,
+   86,
+   89
+  ]
+ },
+ "test_without_graphs": {
+  "wm2023": [
+   38,
+   66,
+   98,
+   101,
+   104,
+   133,
+   155,
+   192
+  ],
+  "youth2022": [
+   64,
+   81
+  ]
+ },
+ "tuning": {
+  "wm2023": [
+   40,
+   43,
+   93,
+   135
+  ],
+  "youth2022": [
+   45,
+   51,
+   59,
+   80
+  ]
+ }
+}

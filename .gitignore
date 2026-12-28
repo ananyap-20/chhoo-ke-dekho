@@ -1,0 +1,29 @@
+# Never commit textbook PDFs, page images or crops (hard rule 4)
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.bmp
+output/
+textbooks/
+crops/
+pages/
+
+# Secrets
+.env
+.env.*
+kaggle.json
+*.token
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# Editor
+.vscode/

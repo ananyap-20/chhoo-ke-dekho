@@ -1,0 +1,65 @@
+{
+ "note": "Reported by hand from one Kaggle session. The original image and raw logs were not kept. Too small to be an accuracy result.",
+ "date": "2026-12-26",
+ "model": "bharatgenai/Patram1.5-7B",
+ "gpu": "Kaggle T4 x2",
+ "transformers": "4.57.6",
+ "clean_graphs": {
+  "values": 13,
+  "exact": 13
+ },
+ "damaged_graph": {
+  "title": "Literacy Rate in a State",
+  "damage": [
+   "2 degree tilt",
+   "blur",
+   "ink over the top of Girls 2001"
+  ],
+  "categories": [
+   "1981",
+   "1991",
+   "2001",
+   "2011"
+  ],
+  "true": {
+   "Boys": [
+    47,
+    58,
+    71,
+    77
+   ],
+   "Girls": [
+    23,
+    31,
+    46,
+    62
+   ]
+  },
+  "patram_json": {
+   "Boys": [
+    46,
+    56,
+    68,
+    74
+   ],
+   "Girls": [
+    22,
+    29,
+    30,
+    58
+   ]
+  },
+  "exact": 0,
+  "values": 8,
+  "second_json_prompt": "Same values. It also returned an extra point at Girls 2001: value 55, type ellipse.",
+  "direct_question_girls_2001": "roughly 58% (about 57-58%)"
+ },
+ "seconds": {
+  "model_load": 120,
+  "one_json_question": [
+   35,
+   44
+  ],
+  "one_direct_question": 18
+ }
+}
