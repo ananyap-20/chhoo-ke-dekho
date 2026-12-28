@@ -1474,7 +1474,8 @@ def load_patram(token: str, four_bit: bool = False) -> tuple[AskModel, dict]:  #
     if four_bit:
         from transformers import BitsAndBytesConfig
         placing = {"device_map": {"": 0}, "quantization_config": BitsAndBytesConfig(
-            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)}
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
+            llm_int8_skip_modules=["vision_tower", "adapter", "lm_head"])}  # the picture part fails in 4-bit, so only the language part is
     else:
         placing = {"device_map": "auto"}
     model = AutoModelForImageTextToText.from_pretrained(
