@@ -115,3 +115,17 @@ def test_the_4_bit_test_compares_the_same_graphs_only():
     loads = [{"precision": "full", "peak_gib": [8, 7]}, {"precision": "4-bit", "peak_gib": [5, 0]}]
     text = "\n".join(precision_lines(full, four, loads))
     assert "2 graphs" in text and "15.0 GiB" in text and "5.0 GiB" in text and "40.0 s" in text
+
+
+def test_the_name_of_a_single_series_is_not_on_the_picture_so_any_name_is_right():
+    import json
+    from chhoo.results import alone_on_synthetic, truth_of
+    from chhoo.synthetic import SPECS
+    number = next(i for i, spec in enumerate(SPECS, start=1) if len(spec.values) == 1)
+    spec = SPECS[number - 1]
+    answer = {"graph_type": "bar", "title": "", "series": ["Another name"], "categories": list(spec.categories),
+              "values": {"Another name": list(truth_of(spec).values())}}
+    found = alone_on_synthetic({"raw": json.dumps(answer)}, number)
+    assert found.correct == found.values and found.wrong == 0
+    answer["categories"] = [f"other {c}" for c in spec.categories]
+    assert alone_on_synthetic({"raw": json.dumps(answer)}, number).correct == 0

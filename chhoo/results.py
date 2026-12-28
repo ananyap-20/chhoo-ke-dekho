@@ -11,7 +11,7 @@ from chhoo.pipeline import load_readings
 from chhoo.readers import GRAPH_KINDS
 from chhoo.schema import Value
 from chhoo.summary import TOLERANCE_FRACTION
-from chhoo.synthetic import SPECS, truth_of
+from chhoo.synthetic import SPECS, Spec, truth_of
 
 MISSING = "NOT MEASURED YET"
 GPU_PRICE = 0.70  # US dollars for one hour of two NVIDIA T4: 2 x $0.35, Google Cloud list price seen on 27 Dec 2026
@@ -114,10 +114,18 @@ def synthetic_number(row: dict) -> int:
     return int(row["graph_id"].split("-p")[1][:3])
 
 
+def truth_for(spec: Spec, whole: WholeReading | None) -> dict[Key, float]:
+    """A graph with one series has no legend, so its name is not on the picture and any name is right."""
+    truth = truth_of(spec)
+    if whole and len(whole.series) == 1 and len(spec.values) == 1:
+        return {(whole.series[0], category): value for (_, category), value in truth.items()}
+    return truth
+
+
 def alone_on_synthetic(row: dict, number: int) -> Tally:
     spec, whole = SPECS[number - 1], try_parse(row["raw"])
     allowed = TOLERANCE_FRACTION * (spec.ticks[-1] - spec.ticks[0])
-    return tally(truth_of(spec), whole.values if whole else {}, (), allowed)[0]
+    return tally(truth_for(spec, whole), whole.values if whole else {}, (), allowed)[0]
 
 
 def damage_lines(rows: list[dict]) -> list[str]:

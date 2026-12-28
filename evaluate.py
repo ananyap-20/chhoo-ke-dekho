@@ -20,10 +20,10 @@ from chhoo.finder_score import report
 from chhoo.ocr import ReadText, load_ocr
 from chhoo.pipeline import check_rows, load_readings, render_pages
 from chhoo.results import (MISSING, Tally, benchmark_lines, compare_lines, damage_lines, find_box, precision_lines, score_label, speed_lines,
-                           synthetic_number, tally, try_parse)
+                           synthetic_number, tally, truth_for, try_parse)
 from chhoo.schema import Value
 from chhoo.summary import TOLERANCE_FRACTION
-from chhoo.synthetic import SPECS, draw_graph, truth_of
+from chhoo.synthetic import SPECS, draw_graph
 from chhoo.tuning import load_truth, true_values, try_graph
 from graph_test import PAGES, get_pdf
 
@@ -125,7 +125,7 @@ def synthetic_lines(folder: Path, read_text: ReadText) -> list[str]:
     alone = with_checks = Tally()
     for row in rows:
         spec, whole = SPECS[synthetic_number(row) - 1], try_parse(row["raw"])
-        one = tally(truth_of(spec), whole.values if whole else {}, _checked(draw_graph(spec), row["raw"], read_text),
+        one = tally(truth_for(spec, whole), whole.values if whole else {}, _checked(draw_graph(spec), row["raw"], read_text),
                     TOLERANCE_FRACTION * (spec.ticks[-1] - spec.ticks[0]))
         alone, with_checks = alone + one[0], with_checks + one[1]
     return [*lines, f"  {len(rows)} graphs", *compare_lines(alone, with_checks)]
