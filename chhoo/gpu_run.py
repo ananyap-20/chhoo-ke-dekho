@@ -323,6 +323,7 @@ def real_models() -> Models:  # pragma: no cover - needs a GPU
         torch.cuda.empty_cache()
 
     def load(token: str, four_bit: bool = False) -> tuple[AskModel, dict]:
+        torch.cuda.init()  # the counters below fail with "Invalid device argument" before this
         free_memory()
         for i in range(torch.cuda.device_count()):
             torch.cuda.reset_peak_memory_stats(i)
