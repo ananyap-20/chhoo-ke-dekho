@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chhoo Ke Dekho: graphs a blind student can read</title>
+<style>
+:root { color-scheme: light dark; --text: #161616; --back: #fff; --line: #6b6b6b; --head: #eef2f7; --link: #0b3d91; }
+@media (prefers-color-scheme: dark) { :root { --text: #f2f2f2; --back: #121212; --line: #9a9a9a; --head: #24303f; --link: #a9c8ff; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.125rem/1.6 system-ui, sans-serif; color: var(--text); background: var(--back); overflow-wrap: anywhere; }
+main, header, footer { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+h1, h2, h3 { line-height: 1.25; }
+section { border-top: 2px solid var(--line); padding-top: .5rem; margin-top: 2rem; }
+a { color: var(--link); }
+nav a, .top, .button { display: inline-block; min-height: 2.75rem; padding: .5rem 0; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--back); padding: .75rem 1rem; }
+.skip:focus { top: .5rem; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+caption { text-align: left; font-weight: bold; padding: .5rem 0; }
+th, td { overflow-wrap: break-word; border: 1px solid var(--line); padding: .5rem; text-align: left; vertical-align: top; }
+thead th { background: var(--head); }
+.notice, [role=alert] { border: 3px solid var(--line); padding: .75rem; }
+input, button { font: inherit; max-width: 100%; min-height: 2.75rem; padding: .5rem 1rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<main id="main" tabindex="-1">
+<h1>Chhoo Ke Dekho</h1>
+<p>Graphs a blind student can read, and a clear note on how far each number was checked.</p>
+<p>A screen reader skips the graphs in a book or report. This project turns every bar and line graph in a PDF into one sentence,
+key facts and a table made for a screen reader and a keyboard. We have not tested it with TalkBack on a phone yet.</p>
+<h2>Read the graphs</h2>
+<ul>
+<li><a class="button" href="wm2023.html">Women and Men in India 2023</a>: 14 graphs read. 6 of them show numbers. Of 212 numbers, 19 passed all checks, 78 are shown with the warning “place not checked”, and 115 are hidden.</li>
+<li><a class="button" href="youth2022.html">Youth in India 2022</a>: 16 graphs read. 10 of them show numbers. Of 206 numbers, 34 passed all checks, 87 are shown with the warning “place not checked”, and 85 are hidden.</li>
+</ul>
+<h2>Why some numbers are hidden</h2>
+<p>An Indian AI model, Patram 1.5, reads each graph. AI can say a wrong number and sound sure, and a blind student cannot see the mistake.
+So plain code measures the bars and points in the picture, and a second tool looks for the same number printed on the graph.
+If the number is there but its place could not be checked, the page says “place not checked”. If nothing supports the number, it is hidden and
+the page says “Could not be checked. Ask a teacher.”</p>
+<h2>Try your own PDF</h2>
+<p>Patram needs a large graphics card, so this website cannot read new files. The steps to run it free on Kaggle are in the
+<a href="https://github.com/ananyap-20/chhoo-ke-dekho#try-your-own-pdf">instructions in the code repository</a>.</p>
+<h2>Test results</h2>
+<dl>
+<dt><strong>Real graphs that print their numbers: 15 graphs, 205 numbers</strong></dt><dd>Patram read 204 right and 1 wrong. This website shows 162 of them, none wrong. The wrong one is hidden.</dd>
+<dt><strong>Graphs we drew: 19 graphs, 115 numbers, some tilted, blurred or covered</strong></dt><dd>Patram alone showed 18 wrong numbers. With our checks: 0 wrong, and 86 of 115 right numbers shown.</dd>
+<dt><strong>ChartQA, a public test: 50 bar and line questions</strong></dt><dd>42 of 50 right (84%), Patram alone.</dd>
+<dt><strong>Speed on two T4 graphics cards</strong></dt><dd>1.19 pages for each minute, about 9.82 US dollars for 1,000 pages.</dd>
+</dl>
+<p>The right answers of the real graphs were typed by an AI assistant, not by a person. <a href="https://github.com/ananyap-20/chhoo-ke-dekho/blob/main/data/measured/results_2026-12-28.txt">All results, also the bad ones</a>.</p>
+<h2>About</h2>
+<p>Built for the Patram Innovision Hackathon by BharatGen, Track 4. No blind student has tested it yet. <a href="https://github.com/ananyap-20/chhoo-ke-dekho">Code and method</a>.</p>
+</main>
+</body>
+</html>
