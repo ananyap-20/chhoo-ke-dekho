@@ -1,4 +1,4 @@
-# Chhoo Ke Dekho: everything that is left on the GPU, in one cell. Made by build_final_cell.py, do not edit.
+# Hear The Graph: everything that is left on the GPU, in one cell. Made by build_final_cell.py, do not edit.
 # Before you run it: Settings > Accelerator > GPU T4 x2, Internet on, Add-ons > Secrets > HF_TOKEN on.
 # If it stops, run it again: saved work is skipped. In a new session, first add chhoo_results.zip with Add Input > Upload.
 import subprocess, sys

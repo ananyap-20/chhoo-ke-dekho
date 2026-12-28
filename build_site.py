@@ -54,7 +54,7 @@ def home_page(reports: list[tuple[str, dict, list[GraphRecord]]]) -> str:
                   f"{some} of them show numbers. Of {len(values)} numbers, {confirmed} passed all checks, {shown - confirmed} are shown with the warning "
                   f"“place not checked”, and {len(values) - shown} are hidden.</li>\n")
     results = "".join(f"<dt><strong>{escape(what)}</strong></dt><dd>{escape(result)}</dd>\n" for what, result in RESULTS)
-    return html_page("Chhoo Ke Dekho: graphs a blind student can read", f"""<h1>Chhoo Ke Dekho</h1>
+    return html_page("Hear The Graph: graphs a blind student can read", f"""<h1>Hear The Graph</h1>
 <p>Graphs a blind student can read, and a clear note on how far each number was checked.</p>
 <p>A screen reader skips the graphs in a book or report. This project turns every bar and line graph in a PDF into one sentence,
 key facts and a table made for a screen reader and a keyboard. We have not tested it with TalkBack on a phone yet.</p>

@@ -1,4 +1,4 @@
-# Chhoo Ke Dekho, Stage 2: a small Patram 1.5 test on ONE invented graph, damaged in different ways.
+# Hear The Graph, Stage 2: a small Patram 1.5 test on ONE invented graph, damaged in different ways.
 # Fresh Kaggle session, GPU T4 x2, internet on, secret HF_TOKEN. Paste all of this into one cell.
 import subprocess, sys
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.57.6", "accelerate", "einops"], check=True)

@@ -136,7 +136,7 @@ class Jobs:
 
 def _form(problem: str = "") -> str:
     alert = f'<p role="alert"><strong>{escape(problem)}</strong></p>\n' if problem else ""
-    return html_page("Chhoo Ke Dekho: read the graphs in a PDF", f"""<h1>Read the graphs in a PDF</h1>
+    return html_page("Hear The Graph: read the graphs in a PDF", f"""<h1>Read the graphs in a PDF</h1>
 {alert}<p>Choose a PDF. You get one page with a summary, key facts and a table for every bar graph and line graph.
 A number that could not be checked is left out, and the page says so.</p>
 <form action="/upload" method="post" enctype="multipart/form-data">

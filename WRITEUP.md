@@ -1,4 +1,4 @@
-# Chhoo Ke Dekho: graphs a blind student can read
+# Hear The Graph: graphs a blind student can read
 
 Ananya Pandey (solo). Patram Innovision, Track 4: Built for Bharat.
 Website: https://ananyap-20.github.io/chhoo-ke-dekho/ | Code: https://github.com/ananyap-20/chhoo-ke-dekho

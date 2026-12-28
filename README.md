@@ -1,4 +1,4 @@
-# Chhoo Ke Dekho
+# Hear The Graph
 
 Blind students in India cannot use the graphs in their textbooks. This project reads
 bar and line graphs from a textbook PDF once, checks the values, and publishes an

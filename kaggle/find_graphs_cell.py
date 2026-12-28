@@ -1,4 +1,4 @@
-# Chhoo Ke Dekho: find bar and line graphs on 38 pages of two government reports.
+# Hear The Graph: find bar and line graphs on 38 pages of two government reports.
 # Docling Heron finds pictures. Patram 1.5 says bar, line or other. GPU T4 x2, internet on, secret HF_TOKEN.
 import subprocess, sys
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers==4.57.6", "accelerate", "einops", "pypdfium2==5.16.0"], check=True)
