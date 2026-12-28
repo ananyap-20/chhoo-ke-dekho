@@ -8,6 +8,8 @@
 *.tiff
 *.bmp
 output/
+/public/
+/results/
 textbooks/
 crops/
 pages/

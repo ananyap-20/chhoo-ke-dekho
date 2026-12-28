@@ -69,7 +69,7 @@ class Library:
         if self._reader:
             out = self._folder / f"{sha}.jsonl"
             if out.exists() or not (rows or areas):
-                read_pdf(pdf, f"Uploaded file {title}", self._reader, out,
+                read_pdf(pdf, f"Uploaded file {title}", self._reader, out, straighten_first=True,
                          on_page=lambda number: tell(f"Patram is reading page {number}."))
                 rows, areas = load_readings(out), load_readings(areas_path(out))
         if not rows and not areas:
