@@ -14,7 +14,7 @@ A PDF goes in, one accessible web page comes out. Nobody marks the graphs by han
 The page is plain HTML with headings and table headers and no script. It never hides a number silently.
 
 1. Docling Heron, an open layout model, marks the pictures on a page. Our code straightens each one.
-2. **Patram 1.5 says bar, line or other, then reads the whole graph with one JSON question.** Patram does all the reading, on our own GPU.
+2. **Patram 1.5 says bar, line or other, then reads the whole graph with one JSON question.** Patram does all the reading. We run it ourselves on a Kaggle GPU.
 3. Plain code measures bars and points in the pixels. A second open tool (RapidOCR) looks for the printed numbers.
 4. Every number gets one of four levels:
 
